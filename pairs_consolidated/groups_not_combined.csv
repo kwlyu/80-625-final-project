@@ -1,0 +1,8 @@
+"dataset","reason"
+"arrhythmia","Row count mismatch in pair0023.txt: expected 450, found 452. These files cannot safely be joined by row."
+"Pima_Indian_diabetes","Row count mismatch in pair0039.txt: expected 757, found 394. These files cannot safely be joined by row."
+"NCEP_NCAR","Row count mismatch in pair0052.txt: expected 10369, found 10226. These files cannot safely be joined by row."
+"BAFU","Row count mismatch in pair0055.txt: expected 365, found 72. These files cannot safely be joined by row."
+"UNdata","Row count mismatch in pair0064.txt: expected 192, found 162. These files cannot safely be joined by row."
+"Solly_soil","Row count mismatch in pair0090.txt: expected 131, found 126. These files cannot safely be joined by row."
+"Janzing_speed","Row count mismatch in pair0098.txt: expected 202, found 94. These files cannot safely be joined by row."
