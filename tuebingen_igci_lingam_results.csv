@@ -1,0 +1,1182 @@
+"pair","method","n","truth_direction","predicted_direction","correct","weight","score_x_to_y","score_y_to_x","intervals_dropped_x_to_y","intervals_dropped_y_to_x","bhat_x_to_y","bhat_y_to_x","lingam_graph","status"
+"pair0001.txt","IGCI_negative",349,"X -> Y","ambiguous",NA,0.166,3.24442360817694,1.04086883828323,8,1,NA,NA,NA,"ok"
+"pair0001.txt","IGCI_smaller",349,"X -> Y","Y -> X",FALSE,0.166,3.24442360817694,1.04086883828323,8,1,NA,NA,NA,"ok"
+"pair0001.txt","Tetrad_LiNGAM",349,"X -> Y","Y -> X",FALSE,0.166,NA,NA,NA,NA,0,-0.866096654190001,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1502.704203
+
+","ok"
+"pair0002.txt","IGCI_negative",349,"X -> Y","ambiguous",NA,0.166,4.40168275076377,3.55215042097134,0,1,NA,NA,NA,"ok"
+"pair0002.txt","IGCI_smaller",349,"X -> Y","Y -> X",FALSE,0.166,4.40168275076377,3.55215042097134,0,1,NA,NA,NA,"ok"
+"pair0002.txt","Tetrad_LiNGAM",349,"X -> Y","Y -> X",FALSE,0.166,NA,NA,NA,NA,0,0.759925877988582,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1686.017246
+
+","ok"
+"pair0003.txt","IGCI_negative",349,"X -> Y","ambiguous",NA,0.167,2.31595213268543,2.16766269316031,3,2,NA,NA,NA,"ok"
+"pair0003.txt","IGCI_smaller",349,"X -> Y","Y -> X",FALSE,0.167,2.31595213268543,2.16766269316031,3,2,NA,NA,NA,"ok"
+"pair0003.txt","Tetrad_LiNGAM",349,"X -> Y","X -> Y",TRUE,0.167,NA,NA,NA,NA,-0.237856725308063,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1966.367756
+
+","ok"
+"pair0004.txt","IGCI_negative",349,"X -> Y","ambiguous",NA,0.166,4.70283767429359,3.86423692029677,0,1,NA,NA,NA,"ok"
+"pair0004.txt","IGCI_smaller",349,"X -> Y","Y -> X",FALSE,0.166,4.70283767429359,3.86423692029677,0,1,NA,NA,NA,"ok"
+"pair0004.txt","Tetrad_LiNGAM",349,"X -> Y","ambiguous",NA,0.166,NA,NA,NA,NA,0,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+
+Graph Attributes:
+BIC: -1980.838192
+
+","ok"
+"pair0005.txt","IGCI_negative",4177,"X -> Y","ambiguous",NA,0.143,0.145732963213345,1.63325808545235,1,56,NA,NA,NA,"ok"
+"pair0005.txt","IGCI_smaller",4177,"X -> Y","X -> Y",TRUE,0.143,0.145732963213345,1.63325808545235,1,56,NA,NA,NA,"ok"
+"pair0005.txt","Tetrad_LiNGAM",4177,"X -> Y","X -> Y",TRUE,0.143,NA,NA,NA,NA,0.556719576929618,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -22166.412618
+
+","ok"
+"pair0006.txt","IGCI_negative",4177,"X -> Y","X -> Y",TRUE,0.143,-0.224137592310347,4.01742587231218,1,152,NA,NA,NA,"ok"
+"pair0006.txt","IGCI_smaller",4177,"X -> Y","X -> Y",TRUE,0.143,-0.224137592310347,4.01742587231218,1,152,NA,NA,NA,"ok"
+"pair0006.txt","Tetrad_LiNGAM",4177,"X -> Y","Y -> X",FALSE,0.143,NA,NA,NA,NA,0,0.627574044510327,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -21624.845687
+
+","ok"
+"pair0007.txt","IGCI_negative",4177,"X -> Y","ambiguous",NA,0.143,0.128204966748964,1.40465572581246,0,50,NA,NA,NA,"ok"
+"pair0007.txt","IGCI_smaller",4177,"X -> Y","X -> Y",TRUE,0.143,0.128204966748964,1.40465572581246,0,50,NA,NA,NA,"ok"
+"pair0007.txt","Tetrad_LiNGAM",4177,"X -> Y","Y -> X",FALSE,0.143,NA,NA,NA,NA,0,0.574659851305917,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -22041.708823
+
+","ok"
+"pair0008.txt","IGCI_negative",4177,"X -> Y","X -> Y",TRUE,0.143,-1.26860874231946,2.01244455873625,4,27,NA,NA,NA,"ok"
+"pair0008.txt","IGCI_smaller",4177,"X -> Y","X -> Y",TRUE,0.143,-1.26860874231946,2.01244455873625,4,27,NA,NA,NA,"ok"
+"pair0008.txt","Tetrad_LiNGAM",4177,"X -> Y","Y -> X",FALSE,0.143,NA,NA,NA,NA,0,0.557467324458026,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -22161.366575
+
+","ok"
+"pair0009.txt","IGCI_negative",4177,"X -> Y","X -> Y",TRUE,0.143,-0.0274003258584572,4.74983303338214,0,307,NA,NA,NA,"ok"
+"pair0009.txt","IGCI_smaller",4177,"X -> Y","X -> Y",TRUE,0.143,-0.0274003258584572,4.74983303338214,0,307,NA,NA,NA,"ok"
+"pair0009.txt","Tetrad_LiNGAM",4177,"X -> Y","Y -> X",FALSE,0.143,NA,NA,NA,NA,0,0.540389676923902,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -22273.473627
+
+","ok"
+"pair0010.txt","IGCI_negative",4177,"X -> Y","X -> Y",TRUE,0.143,-0.174017019631874,4.5451860199797,0,199,NA,NA,NA,"ok"
+"pair0010.txt","IGCI_smaller",4177,"X -> Y","X -> Y",TRUE,0.143,-0.174017019631874,4.5451860199797,0,199,NA,NA,NA,"ok"
+"pair0010.txt","Tetrad_LiNGAM",4177,"X -> Y","Y -> X",FALSE,0.143,NA,NA,NA,NA,0,0.420883657945218,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -22901.560504
+
+","ok"
+"pair0011.txt","IGCI_negative",4177,"X -> Y","X -> Y",TRUE,0.142,-0.214783215032428,3.71431995247319,0,149,NA,NA,NA,"ok"
+"pair0011.txt","IGCI_smaller",4177,"X -> Y","X -> Y",TRUE,0.142,-0.214783215032428,3.71431995247319,0,149,NA,NA,NA,"ok"
+"pair0011.txt","Tetrad_LiNGAM",4177,"X -> Y","Y -> X",FALSE,0.142,NA,NA,NA,NA,0,0.503819248759774,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -22492.907677
+
+","ok"
+"pair0012.txt","IGCI_negative",5000,"X -> Y","X -> Y",TRUE,0.5,-0.818968253576185,5.6781117690789,1,20,NA,NA,NA,"ok"
+"pair0012.txt","IGCI_smaller",5000,"X -> Y","X -> Y",TRUE,0.5,-0.818968253576185,5.6781117690789,1,20,NA,NA,NA,"ok"
+"pair0012.txt","Tetrad_LiNGAM",5000,"X -> Y","X -> Y",TRUE,0.5,NA,NA,NA,NA,0.222899469970886,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -28132.483353
+
+","ok"
+"pair0013.txt","IGCI_negative",392,"X -> Y","ambiguous",NA,0.25,2.1164867216211,2.0949770984434,2,10,NA,NA,NA,"ok"
+"pair0013.txt","IGCI_smaller",392,"X -> Y","Y -> X",FALSE,0.25,2.1164867216211,2.0949770984434,2,10,NA,NA,NA,"ok"
+"pair0013.txt","Tetrad_LiNGAM",392,"X -> Y","X -> Y",TRUE,0.25,NA,NA,NA,NA,-0.805126946710457,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1821.314682
+
+","ok"
+"pair0014.txt","IGCI_negative",392,"X -> Y","X -> Y",TRUE,0.25,-0.253650604636905,1.75758578042992,3,2,NA,NA,NA,"ok"
+"pair0014.txt","IGCI_smaller",392,"X -> Y","X -> Y",TRUE,0.25,-0.253650604636905,1.75758578042992,3,2,NA,NA,NA,"ok"
+"pair0014.txt","Tetrad_LiNGAM",392,"X -> Y","Y -> X",FALSE,0.25,NA,NA,NA,NA,0,-0.778426783897775,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1865.807845
+
+","ok"
+"pair0015.txt","IGCI_negative",392,"X -> Y","ambiguous",NA,0.25,3.84362636282624,2.00168956423685,15,0,NA,NA,NA,"ok"
+"pair0015.txt","IGCI_smaller",392,"X -> Y","Y -> X",FALSE,0.25,3.84362636282624,2.00168956423685,15,0,NA,NA,NA,"ok"
+"pair0015.txt","Tetrad_LiNGAM",392,"X -> Y","X -> Y",TRUE,0.25,NA,NA,NA,NA,-0.832244214831574,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1768.422736
+
+","ok"
+"pair0016.txt","IGCI_negative",392,"X -> Y","ambiguous",NA,0.25,2.1873548382711,2.22092299741954,0,3,NA,NA,NA,"ok"
+"pair0016.txt","IGCI_smaller",392,"X -> Y","X -> Y",TRUE,0.25,2.1873548382711,2.22092299741954,0,3,NA,NA,NA,"ok"
+"pair0016.txt","Tetrad_LiNGAM",392,"X -> Y","X -> Y",TRUE,0.25,NA,NA,NA,NA,-0.689195510334239,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1978.286061
+
+","ok"
+"pair0017.txt","IGCI_negative",5000,"X -> Y","X -> Y",TRUE,0.5,-2.83164606884818,8.16855450611113,8,13,NA,NA,NA,"ok"
+"pair0017.txt","IGCI_smaller",5000,"X -> Y","X -> Y",TRUE,0.5,-2.83164606884818,8.16855450611113,8,13,NA,NA,NA,"ok"
+"pair0017.txt","Tetrad_LiNGAM",5000,"X -> Y","X -> Y",TRUE,0.5,NA,NA,NA,NA,0.16793801426778,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -28244.245228
+
+","ok"
+"pair0018.txt","IGCI_negative",314,"X -> Y","ambiguous",NA,1,2.87157302638086,2.53418035315375,4,3,NA,NA,NA,"ok"
+"pair0018.txt","IGCI_smaller",314,"X -> Y","Y -> X",FALSE,1,2.87157302638086,2.53418035315375,4,3,NA,NA,NA,"ok"
+"pair0018.txt","Tetrad_LiNGAM",314,"X -> Y","X -> Y",TRUE,1,NA,NA,NA,NA,-0.705243859782027,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1571.935973
+
+","ok"
+"pair0019.txt","IGCI_negative",194,"X -> Y","ambiguous",NA,1,2.73735342597726,2.60192659676437,0,0,NA,NA,NA,"ok"
+"pair0019.txt","IGCI_smaller",194,"X -> Y","Y -> X",FALSE,1,2.73735342597726,2.60192659676437,0,0,NA,NA,NA,"ok"
+"pair0019.txt","Tetrad_LiNGAM",194,"X -> Y","X -> Y",TRUE,1,NA,NA,NA,NA,0.881747223691137,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -814.834529
+
+","ok"
+"pair0020.txt","IGCI_negative",349,"X -> Y","ambiguous",NA,0.166,2.66663289486179,2.5581925814931,5,0,NA,NA,NA,"ok"
+"pair0020.txt","IGCI_smaller",349,"X -> Y","Y -> X",FALSE,0.166,2.66663289486179,2.5581925814931,5,0,NA,NA,NA,"ok"
+"pair0020.txt","Tetrad_LiNGAM",349,"X -> Y","X -> Y",TRUE,0.166,NA,NA,NA,NA,0.273865368890801,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1959.483841
+
+","ok"
+"pair0021.txt","IGCI_negative",349,"X -> Y","ambiguous",NA,0.167,3.3061572285542,4.72892203294256,0,2,NA,NA,NA,"ok"
+"pair0021.txt","IGCI_smaller",349,"X -> Y","X -> Y",TRUE,0.167,3.3061572285542,4.72892203294256,0,2,NA,NA,NA,"ok"
+"pair0021.txt","Tetrad_LiNGAM",349,"X -> Y","ambiguous",NA,0.167,NA,NA,NA,NA,0,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+
+Graph Attributes:
+BIC: -1980.838192
+
+","ok"
+"pair0022.txt","IGCI_negative",450,"X -> Y","ambiguous",NA,0.333,1.15275101193366,1.63005448139773,1,2,NA,NA,NA,"ok"
+"pair0022.txt","IGCI_smaller",450,"X -> Y","X -> Y",TRUE,0.333,1.15275101193366,1.63005448139773,1,2,NA,NA,NA,"ok"
+"pair0022.txt","Tetrad_LiNGAM",450,"X -> Y","Y -> X",FALSE,0.333,NA,NA,NA,NA,0,0.24330208312995,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -2532.739451
+
+","ok"
+"pair0023.txt","IGCI_negative",452,"X -> Y","ambiguous",NA,0.333,0.747319529636387,2.04987246618934,3,2,NA,NA,NA,"ok"
+"pair0023.txt","IGCI_smaller",452,"X -> Y","X -> Y",TRUE,0.333,0.747319529636387,2.04987246618934,3,2,NA,NA,NA,"ok"
+"pair0023.txt","Tetrad_LiNGAM",452,"X -> Y","Y -> X",FALSE,0.333,NA,NA,NA,NA,0,0.38155521403834,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -2500.437986
+
+","ok"
+"pair0024.txt","IGCI_negative",451,"X -> Y","ambiguous",NA,0.334,1.13780852841572,2.18286846562352,3,0,NA,NA,NA,"ok"
+"pair0024.txt","IGCI_smaller",451,"X -> Y","X -> Y",TRUE,0.334,1.13780852841572,2.18286846562352,3,0,NA,NA,NA,"ok"
+"pair0024.txt","Tetrad_LiNGAM",451,"X -> Y","Y -> X",FALSE,0.334,NA,NA,NA,NA,0,-0.192090637418402,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -2548.920425
+
+","ok"
+"pair0025.txt","IGCI_negative",1030,"X -> Y","ambiguous",NA,0.125,3.58683721810317,5.37127800443471,13,8,NA,NA,NA,"ok"
+"pair0025.txt","IGCI_smaller",1030,"X -> Y","X -> Y",TRUE,0.125,3.58683721810317,5.37127800443471,13,8,NA,NA,NA,"ok"
+"pair0025.txt","Tetrad_LiNGAM",1030,"X -> Y","X -> Y",TRUE,0.125,NA,NA,NA,NA,0.49783191932416,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -5559.618301
+
+","ok"
+"pair0026.txt","IGCI_negative",1030,"X -> Y","ambiguous",NA,0.125,2.65099656146782,5.65963318788779,15,183,NA,NA,NA,"ok"
+"pair0026.txt","IGCI_smaller",1030,"X -> Y","X -> Y",TRUE,0.125,2.65099656146782,5.65963318788779,15,183,NA,NA,NA,"ok"
+"pair0026.txt","Tetrad_LiNGAM",1030,"X -> Y","X -> Y",TRUE,0.125,NA,NA,NA,NA,0.134829261497405,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -5834.067488
+
+","ok"
+"pair0027.txt","IGCI_negative",1030,"X -> Y","ambiguous",NA,0.125,1.5957795401181,6.37236999447909,19,255,NA,NA,NA,"ok"
+"pair0027.txt","IGCI_smaller",1030,"X -> Y","X -> Y",TRUE,0.125,1.5957795401181,6.37236999447909,19,255,NA,NA,NA,"ok"
+"pair0027.txt","Tetrad_LiNGAM",1030,"X -> Y","X -> Y",TRUE,0.125,NA,NA,NA,NA,-0.105754916297315,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -5841.379543
+
+","ok"
+"pair0028.txt","IGCI_negative",1030,"X -> Y","ambiguous",NA,0.125,3.27621875039666,5.111363439589,7,32,NA,NA,NA,"ok"
+"pair0028.txt","IGCI_smaller",1030,"X -> Y","X -> Y",TRUE,0.125,3.27621875039666,5.111363439589,7,32,NA,NA,NA,"ok"
+"pair0028.txt","Tetrad_LiNGAM",1030,"X -> Y","Y -> X",FALSE,0.125,NA,NA,NA,NA,0,-0.289633384985303,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -5762.719485
+
+","ok"
+"pair0029.txt","IGCI_negative",1030,"X -> Y","ambiguous",NA,0.125,2.32772358363473,5.45966188754451,2,143,NA,NA,NA,"ok"
+"pair0029.txt","IGCI_smaller",1030,"X -> Y","X -> Y",TRUE,0.125,2.32772358363473,5.45966188754451,2,143,NA,NA,NA,"ok"
+"pair0029.txt","Tetrad_LiNGAM",1030,"X -> Y","X -> Y",TRUE,0.125,NA,NA,NA,NA,0.366078827188517,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -5704.761286
+
+","ok"
+"pair0030.txt","IGCI_negative",1030,"X -> Y","ambiguous",NA,0.125,3.87501421173529,5.41528146037132,16,9,NA,NA,NA,"ok"
+"pair0030.txt","IGCI_smaller",1030,"X -> Y","X -> Y",TRUE,0.125,3.87501421173529,5.41528146037132,16,9,NA,NA,NA,"ok"
+"pair0030.txt","Tetrad_LiNGAM",1030,"X -> Y","X -> Y",TRUE,0.125,NA,NA,NA,NA,-0.16493461446011,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -5824.556372
+
+","ok"
+"pair0031.txt","IGCI_negative",1030,"X -> Y","ambiguous",NA,0.125,3.97382417946976,5.35149723576051,32,8,NA,NA,NA,"ok"
+"pair0031.txt","IGCI_smaller",1030,"X -> Y","X -> Y",TRUE,0.125,3.97382417946976,5.35149723576051,32,8,NA,NA,NA,"ok"
+"pair0031.txt","Tetrad_LiNGAM",1030,"X -> Y","Y -> X",FALSE,0.125,NA,NA,NA,NA,0,-0.167241247290058,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -5823.744789
+
+","ok"
+"pair0032.txt","IGCI_negative",1030,"X -> Y","ambiguous",NA,0.125,1.2468591634605,4.83034887503146,0,228,NA,NA,NA,"ok"
+"pair0032.txt","IGCI_smaller",1030,"X -> Y","X -> Y",TRUE,0.125,1.2468591634605,4.83034887503146,0,228,NA,NA,NA,"ok"
+"pair0032.txt","Tetrad_LiNGAM",1030,"X -> Y","Y -> X",FALSE,0.125,NA,NA,NA,NA,0,0.328873000779983,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -5735.064424
+
+","ok"
+"pair0033.txt","IGCI_negative",345,"X -> Y","X -> Y",TRUE,0.2,-0.100841486141846,1.0538107220273,4,5,NA,NA,NA,"ok"
+"pair0033.txt","IGCI_smaller",345,"X -> Y","X -> Y",TRUE,0.2,-0.100841486141846,1.0538107220273,4,5,NA,NA,NA,"ok"
+"pair0033.txt","Tetrad_LiNGAM",345,"X -> Y","X -> Y",TRUE,0.2,NA,NA,NA,NA,0.312679596651121,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1928.483680
+
+","ok"
+"pair0034.txt","IGCI_negative",345,"X -> Y","X -> Y",TRUE,0.2,-0.213381785755636,1.84078068771956,0,7,NA,NA,NA,"ok"
+"pair0034.txt","IGCI_smaller",345,"X -> Y","X -> Y",TRUE,0.2,-0.213381785755636,1.84078068771956,0,7,NA,NA,NA,"ok"
+"pair0034.txt","Tetrad_LiNGAM",345,"X -> Y","ambiguous",NA,0.2,NA,NA,NA,NA,0,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+
+Graph Attributes:
+BIC: -1958.135176
+
+","ok"
+"pair0035.txt","IGCI_negative",345,"X -> Y","X -> Y",TRUE,0.2,-0.519226802116039,2.40038753108447,0,5,NA,NA,NA,"ok"
+"pair0035.txt","IGCI_smaller",345,"X -> Y","X -> Y",TRUE,0.2,-0.519226802116039,2.40038753108447,0,5,NA,NA,NA,"ok"
+"pair0035.txt","Tetrad_LiNGAM",345,"X -> Y","X -> Y",TRUE,0.2,NA,NA,NA,NA,0.206847934924522,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1948.892433
+
+","ok"
+"pair0036.txt","IGCI_negative",345,"X -> Y","X -> Y",TRUE,0.2,-0.464197765592464,1.4369594691573,2,5,NA,NA,NA,"ok"
+"pair0036.txt","IGCI_smaller",345,"X -> Y","X -> Y",TRUE,0.2,-0.464197765592464,1.4369594691573,2,5,NA,NA,NA,"ok"
+"pair0036.txt","Tetrad_LiNGAM",345,"X -> Y","X -> Y",TRUE,0.2,NA,NA,NA,NA,0.279587773682601,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1935.897887
+
+","ok"
+"pair0037.txt","IGCI_negative",345,"X -> Y","X -> Y",TRUE,0.2,-0.969364067973875,2.22912765734385,1,7,NA,NA,NA,"ok"
+"pair0037.txt","IGCI_smaller",345,"X -> Y","X -> Y",TRUE,0.2,-0.969364067973875,2.22912765734385,1,7,NA,NA,NA,"ok"
+"pair0037.txt","Tetrad_LiNGAM",345,"X -> Y","X -> Y",TRUE,0.2,NA,NA,NA,NA,0.341223958669389,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1921.271498
+
+","ok"
+"pair0038.txt","IGCI_negative",757,"X -> Y","ambiguous",NA,0.25,0.770675263656176,3.73018477949125,1,5,NA,NA,NA,"ok"
+"pair0038.txt","IGCI_smaller",757,"X -> Y","X -> Y",TRUE,0.25,0.770675263656176,3.73018477949125,1,5,NA,NA,NA,"ok"
+"pair0038.txt","Tetrad_LiNGAM",757,"X -> Y","ambiguous",NA,0.25,NA,NA,NA,NA,0,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+
+Graph Attributes:
+BIC: -4296.545879
+
+","ok"
+"pair0039.txt","IGCI_negative",394,"X -> Y","ambiguous",NA,0.25,0.370668210758164,3.84958425237786,0,2,NA,NA,NA,"ok"
+"pair0039.txt","IGCI_smaller",394,"X -> Y","X -> Y",TRUE,0.25,0.370668210758164,3.84958425237786,0,2,NA,NA,NA,"ok"
+"pair0039.txt","Tetrad_LiNGAM",394,"X -> Y","X -> Y",TRUE,0.25,NA,NA,NA,NA,0.220260684774771,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -2222.629420
+
+","ok"
+"pair0040.txt","IGCI_negative",733,"X -> Y","ambiguous",NA,0.25,0.635547338739232,1.2364653587126,6,3,NA,NA,NA,"ok"
+"pair0040.txt","IGCI_smaller",733,"X -> Y","X -> Y",TRUE,0.25,0.635547338739232,1.2364653587126,6,3,NA,NA,NA,"ok"
+"pair0040.txt","Tetrad_LiNGAM",733,"X -> Y","X -> Y",TRUE,0.25,NA,NA,NA,NA,0.330107425203001,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -4082.352700
+
+","ok"
+"pair0041.txt","IGCI_negative",763,"X -> Y","ambiguous",NA,0.25,1.01648198775709,2.39407993689427,0,7,NA,NA,NA,"ok"
+"pair0041.txt","IGCI_smaller",763,"X -> Y","X -> Y",TRUE,0.25,1.01648198775709,2.39407993689427,0,7,NA,NA,NA,"ok"
+"pair0041.txt","Tetrad_LiNGAM",763,"X -> Y","Y -> X",FALSE,0.25,NA,NA,NA,NA,0,0.267135554731252,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -4280.748467
+
+","ok"
+"pair0042.txt","IGCI_negative",9162,"X -> Y","ambiguous",NA,0.5,1.37023353245441,2.83181971341166,13,5,NA,NA,NA,"ok"
+"pair0042.txt","IGCI_smaller",9162,"X -> Y","X -> Y",TRUE,0.5,1.37023353245441,2.83181971341166,13,5,NA,NA,NA,"ok"
+"pair0042.txt","Tetrad_LiNGAM",9162,"X -> Y","X -> Y",TRUE,0.5,NA,NA,NA,NA,0.201697503504699,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -51629.861038
+
+","ok"
+"pair0043.txt","IGCI_negative",10369,"X -> Y","ambiguous",NA,0.25,3.19896101278018,3.24964937138654,14,16,NA,NA,NA,"ok"
+"pair0043.txt","IGCI_smaller",10369,"X -> Y","X -> Y",TRUE,0.25,3.19896101278018,3.24964937138654,14,16,NA,NA,NA,"ok"
+"pair0043.txt","Tetrad_LiNGAM",10369,"X -> Y","Y -> X",FALSE,0.25,NA,NA,NA,NA,0,0.994661810938972,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -11761.054755
+
+","ok"
+"pair0044.txt","IGCI_negative",10369,"X -> Y","ambiguous",NA,0.25,2.01204411620386,1.9612467855569,26,36,NA,NA,NA,"ok"
+"pair0044.txt","IGCI_smaller",10369,"X -> Y","Y -> X",FALSE,0.25,2.01204411620386,1.9612467855569,26,36,NA,NA,NA,"ok"
+"pair0044.txt","Tetrad_LiNGAM",10369,"X -> Y","Y -> X",FALSE,0.25,NA,NA,NA,NA,0,0.998845293198569,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: 4092.574554
+
+","ok"
+"pair0045.txt","IGCI_negative",10369,"X -> Y","ambiguous",NA,0.25,3.64104430972955,3.61702561423793,5,3,NA,NA,NA,"ok"
+"pair0045.txt","IGCI_smaller",10369,"X -> Y","Y -> X",FALSE,0.25,3.64104430972955,3.61702561423793,5,3,NA,NA,NA,"ok"
+"pair0045.txt","Tetrad_LiNGAM",10369,"X -> Y","X -> Y",TRUE,0.25,NA,NA,NA,NA,0.932978547868759,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -37670.218827
+
+","ok"
+"pair0046.txt","IGCI_negative",10369,"X -> Y","ambiguous",NA,0.25,2.17756242035001,2.05729697869325,8,9,NA,NA,NA,"ok"
+"pair0046.txt","IGCI_smaller",10369,"X -> Y","Y -> X",FALSE,0.25,2.17756242035001,2.05729697869325,8,9,NA,NA,NA,"ok"
+"pair0046.txt","Tetrad_LiNGAM",10369,"X -> Y","X -> Y",TRUE,0.25,NA,NA,NA,NA,0.838112535069889,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -46292.724922
+
+","ok"
+"pair0047.txt","IGCI_negative",254,"Y -> X","Y -> X",TRUE,1,6.73690432033984,-2.67295304023768,180,0,NA,NA,NA,"ok"
+"pair0047.txt","IGCI_smaller",254,"Y -> X","Y -> X",TRUE,1,6.73690432033984,-2.67295304023768,180,0,NA,NA,NA,"ok"
+"pair0047.txt","Tetrad_LiNGAM",254,"Y -> X","Y -> X",TRUE,1,NA,NA,NA,NA,0,0.247122591504275,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1431.173354
+
+","ok"
+"pair0048.txt","IGCI_negative",168,"Y -> X","ambiguous",NA,1,3.60025771578815,3.6117786600205,0,1,NA,NA,NA,"ok"
+"pair0048.txt","IGCI_smaller",168,"Y -> X","X -> Y",FALSE,1,3.60025771578815,3.6117786600205,0,1,NA,NA,NA,"ok"
+"pair0048.txt","Tetrad_LiNGAM",168,"Y -> X","X -> Y",FALSE,1,NA,NA,NA,NA,0.44398556402116,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -921.765590
+
+","ok"
+"pair0049.txt","IGCI_negative",365,"Y -> X","ambiguous",NA,0.333,4.02732107500428,3.11123110479334,1,0,NA,NA,NA,"ok"
+"pair0049.txt","IGCI_smaller",365,"Y -> X","Y -> X",TRUE,0.333,4.02732107500428,3.11123110479334,1,0,NA,NA,NA,"ok"
+"pair0049.txt","Tetrad_LiNGAM",365,"Y -> X","Y -> X",TRUE,0.333,NA,NA,NA,NA,0,0.712946767338846,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1818.446709
+
+","ok"
+"pair0050.txt","IGCI_negative",365,"Y -> X","ambiguous",NA,0.333,3.90564678520239,3.08496383015556,1,0,NA,NA,NA,"ok"
+"pair0050.txt","IGCI_smaller",365,"Y -> X","Y -> X",TRUE,0.333,3.90564678520239,3.08496383015556,1,0,NA,NA,NA,"ok"
+"pair0050.txt","Tetrad_LiNGAM",365,"Y -> X","Y -> X",TRUE,0.333,NA,NA,NA,NA,0,0.702983900469876,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1828.770906
+
+","ok"
+"pair0051.txt","IGCI_negative",365,"Y -> X","ambiguous",NA,0.334,4.47147982445562,2.99803161649841,1,0,NA,NA,NA,"ok"
+"pair0051.txt","IGCI_smaller",365,"Y -> X","Y -> X",TRUE,0.334,4.47147982445562,2.99803161649841,1,0,NA,NA,NA,"ok"
+"pair0051.txt","Tetrad_LiNGAM",365,"Y -> X","X -> Y",FALSE,0.334,NA,NA,NA,NA,0.393116808952692,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -2016.275636
+
+","ok"
+"pair0056.txt","IGCI_negative",192,"Y -> X","ambiguous",NA,0.083,1.16437217182332,4.04099359887481,0,8,NA,NA,NA,"ok"
+"pair0056.txt","IGCI_smaller",192,"Y -> X","X -> Y",FALSE,0.083,1.16437217182332,4.04099359887481,0,8,NA,NA,NA,"ok"
+"pair0056.txt","Tetrad_LiNGAM",192,"Y -> X","Y -> X",TRUE,0.083,NA,NA,NA,NA,0,0.461970084433765,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1048.911495
+
+","ok"
+"pair0057.txt","IGCI_negative",192,"Y -> X","ambiguous",NA,0.083,1.35080994241693,4.096254254473,0,8,NA,NA,NA,"ok"
+"pair0057.txt","IGCI_smaller",192,"Y -> X","X -> Y",FALSE,0.083,1.35080994241693,4.096254254473,0,8,NA,NA,NA,"ok"
+"pair0057.txt","Tetrad_LiNGAM",192,"Y -> X","Y -> X",TRUE,0.083,NA,NA,NA,NA,0,0.396848983909301,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1062.099499
+
+","ok"
+"pair0058.txt","IGCI_negative",192,"Y -> X","ambiguous",NA,0.084,1.40673470591323,3.80293130689449,0,10,NA,NA,NA,"ok"
+"pair0058.txt","IGCI_smaller",192,"Y -> X","X -> Y",FALSE,0.084,1.40673470591323,3.80293130689449,0,10,NA,NA,NA,"ok"
+"pair0058.txt","Tetrad_LiNGAM",192,"Y -> X","Y -> X",TRUE,0.084,NA,NA,NA,NA,0,0.348781043856583,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1070.098333
+
+","ok"
+"pair0059.txt","IGCI_negative",192,"Y -> X","ambiguous",NA,0.083,1.16434348625866,4.12460497522071,0,12,NA,NA,NA,"ok"
+"pair0059.txt","IGCI_smaller",192,"Y -> X","X -> Y",FALSE,0.083,1.16434348625866,4.12460497522071,0,12,NA,NA,NA,"ok"
+"pair0059.txt","Tetrad_LiNGAM",192,"Y -> X","Y -> X",TRUE,0.083,NA,NA,NA,NA,0,0.387103283789174,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1063.832770
+
+","ok"
+"pair0060.txt","IGCI_negative",192,"Y -> X","ambiguous",NA,0.083,1.00220114165448,4.24227492368576,0,7,NA,NA,NA,"ok"
+"pair0060.txt","IGCI_smaller",192,"Y -> X","X -> Y",FALSE,0.083,1.00220114165448,4.24227492368576,0,7,NA,NA,NA,"ok"
+"pair0060.txt","Tetrad_LiNGAM",192,"Y -> X","Y -> X",TRUE,0.083,NA,NA,NA,NA,0,0.395406521277349,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1062.359755
+
+","ok"
+"pair0061.txt","IGCI_negative",192,"Y -> X","ambiguous",NA,0.084,1.3567387540947,4.1502424647703,0,5,NA,NA,NA,"ok"
+"pair0061.txt","IGCI_smaller",192,"Y -> X","X -> Y",FALSE,0.084,1.3567387540947,4.1502424647703,0,5,NA,NA,NA,"ok"
+"pair0061.txt","Tetrad_LiNGAM",192,"Y -> X","Y -> X",TRUE,0.084,NA,NA,NA,NA,0,0.363854073037598,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1067.735845
+
+","ok"
+"pair0062.txt","IGCI_negative",192,"Y -> X","ambiguous",NA,0.083,1.45444054123819,3.86442293853983,0,6,NA,NA,NA,"ok"
+"pair0062.txt","IGCI_smaller",192,"Y -> X","X -> Y",FALSE,0.083,1.45444054123819,3.86442293853983,0,6,NA,NA,NA,"ok"
+"pair0062.txt","Tetrad_LiNGAM",192,"Y -> X","Y -> X",TRUE,0.083,NA,NA,NA,NA,0,0.321511239631061,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1074.052899
+
+","ok"
+"pair0063.txt","IGCI_negative",192,"Y -> X","ambiguous",NA,0.083,1.41540438597895,4.10021329542981,0,6,NA,NA,NA,"ok"
+"pair0063.txt","IGCI_smaller",192,"Y -> X","X -> Y",FALSE,0.083,1.41540438597895,4.10021329542981,0,6,NA,NA,NA,"ok"
+"pair0063.txt","Tetrad_LiNGAM",192,"Y -> X","Y -> X",TRUE,0.083,NA,NA,NA,NA,0,0.374592218162381,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1065.972989
+
+","ok"
+"pair0064.txt","IGCI_negative",162,"X -> Y","ambiguous",NA,0.084,1.63660285282522,1.03096790870466,1,9,NA,NA,NA,"ok"
+"pair0064.txt","IGCI_smaller",162,"X -> Y","Y -> X",FALSE,0.084,1.63660285282522,1.03096790870466,1,9,NA,NA,NA,"ok"
+"pair0064.txt","Tetrad_LiNGAM",162,"X -> Y","Y -> X",FALSE,0.084,NA,NA,NA,NA,0,-0.803836058291933,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -756.259749
+
+","ok"
+"pair0065.txt","IGCI_negative",1331,"X -> Y","ambiguous",NA,0.333,5.708385807129,5.09446961369751,14,18,NA,NA,NA,"ok"
+"pair0065.txt","IGCI_smaller",1331,"X -> Y","Y -> X",FALSE,0.333,5.708385807129,5.09446961369751,14,18,NA,NA,NA,"ok"
+"pair0065.txt","Tetrad_LiNGAM",1331,"X -> Y","X -> Y",TRUE,0.333,NA,NA,NA,NA,0.567827795148048,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -7043.543921
+
+","ok"
+"pair0066.txt","IGCI_negative",1331,"X -> Y","ambiguous",NA,0.333,5.36643003202586,4.57221002393261,16,12,NA,NA,NA,"ok"
+"pair0066.txt","IGCI_smaller",1331,"X -> Y","Y -> X",FALSE,0.333,5.36643003202586,4.57221002393261,16,12,NA,NA,NA,"ok"
+"pair0066.txt","Tetrad_LiNGAM",1331,"X -> Y","Y -> X",FALSE,0.333,NA,NA,NA,NA,0,0.814101634810086,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -6114.872288
+
+","ok"
+"pair0067.txt","IGCI_negative",1331,"X -> Y","ambiguous",NA,0.334,5.37570524181202,5.49020643920292,10,14,NA,NA,NA,"ok"
+"pair0067.txt","IGCI_smaller",1331,"X -> Y","X -> Y",TRUE,0.334,5.37570524181202,5.49020643920292,10,14,NA,NA,NA,"ok"
+"pair0067.txt","Tetrad_LiNGAM",1331,"X -> Y","Y -> X",FALSE,0.334,NA,NA,NA,NA,0,0.703342110116663,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -6653.103902
+
+","ok"
+"pair0068.txt","IGCI_negative",498,"Y -> X","Y -> X",TRUE,1,5.74337412163935,-3.03017908328734,240,0,NA,NA,NA,"ok"
+"pair0068.txt","IGCI_smaller",498,"Y -> X","Y -> X",TRUE,1,5.74337412163935,-3.03017908328734,240,0,NA,NA,NA,"ok"
+"pair0068.txt","Tetrad_LiNGAM",498,"Y -> X","X -> Y",FALSE,1,NA,NA,NA,NA,0.709082588717869,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -2484.754110
+
+","ok"
+"pair0069.txt","IGCI_negative",16382,"Y -> X","X -> Y",FALSE,1,-0.721774502240613,1.76039585472874,2,34,NA,NA,NA,"ok"
+"pair0069.txt","IGCI_smaller",16382,"Y -> X","X -> Y",FALSE,1,-0.721774502240613,1.76039585472874,2,34,NA,NA,NA,"ok"
+"pair0069.txt","Tetrad_LiNGAM",16382,"Y -> X","X -> Y",FALSE,1,NA,NA,NA,NA,0.369674311256096,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -90582.644597
+
+","ok"
+"pair0070.txt","IGCI_negative",4499,"X -> Y","Y -> X",FALSE,1,2.63905732961526,-0.693147180559945,13,0,NA,NA,NA,"ok"
+"pair0070.txt","IGCI_smaller",4499,"X -> Y","Y -> X",FALSE,1,2.63905732961526,-0.693147180559945,13,0,NA,NA,NA,"ok"
+"pair0070.txt","Tetrad_LiNGAM",4499,"X -> Y","Y -> X",FALSE,1,NA,NA,NA,NA,0,0.623572329919823,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -23328.319613
+
+","ok"
+"pair0072.txt","IGCI_negative",1632,"X -> Y","ambiguous",NA,1,4.85869670572325,5.36280867261355,1,2,NA,NA,NA,"ok"
+"pair0072.txt","IGCI_smaller",1632,"X -> Y","X -> Y",TRUE,1,4.85869670572325,5.36280867261355,1,2,NA,NA,NA,"ok"
+"pair0072.txt","Tetrad_LiNGAM",1632,"X -> Y","X -> Y",TRUE,1,NA,NA,NA,NA,0.125496565724655,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -9244.320751
+
+","ok"
+"pair0073.txt","IGCI_negative",5084,"Y -> X","ambiguous",NA,0.083,6.47382296270034,5.60397725733625,0,0,NA,NA,NA,"ok"
+"pair0073.txt","IGCI_smaller",5084,"Y -> X","Y -> X",TRUE,0.083,6.47382296270034,5.60397725733625,0,0,NA,NA,NA,"ok"
+"pair0073.txt","Tetrad_LiNGAM",5084,"Y -> X","Y -> X",TRUE,0.083,NA,NA,NA,NA,0,0.841891995853671,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -22592.020407
+
+","ok"
+"pair0074.txt","IGCI_negative",194,"X -> Y","Y -> X",FALSE,0.083,4.83583090076748,-0.887247292514097,10,0,NA,NA,NA,"ok"
+"pair0074.txt","IGCI_smaller",194,"X -> Y","Y -> X",FALSE,0.083,4.83583090076748,-0.887247292514097,10,0,NA,NA,NA,"ok"
+"pair0074.txt","Tetrad_LiNGAM",194,"X -> Y","X -> Y",TRUE,0.083,NA,NA,NA,NA,0.581638195490853,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1026.252342
+
+","ok"
+"pair0075.txt","IGCI_negative",205,"Y -> X","ambiguous",NA,0.084,1.33057354071148,4.0483014277904,0,9,NA,NA,NA,"ok"
+"pair0075.txt","IGCI_smaller",205,"Y -> X","X -> Y",FALSE,0.084,1.33057354071148,4.0483014277904,0,9,NA,NA,NA,"ok"
+"pair0075.txt","Tetrad_LiNGAM",205,"Y -> X","Y -> X",TRUE,0.084,NA,NA,NA,NA,0,-0.452716807282457,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1121.835155
+
+","ok"
+"pair0076.txt","IGCI_negative",347,"X -> Y","ambiguous",NA,1,0.703242351050811,1.62607411526029,3,6,NA,NA,NA,"ok"
+"pair0076.txt","IGCI_smaller",347,"X -> Y","X -> Y",TRUE,1,0.703242351050811,1.62607411526029,3,6,NA,NA,NA,"ok"
+"pair0076.txt","Tetrad_LiNGAM",347,"X -> Y","X -> Y",TRUE,1,NA,NA,NA,NA,0.863847712815485,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1499.481637
+
+","ok"
+"pair0077.txt","IGCI_negative",8401,"Y -> X","ambiguous",NA,0.5,2.42022914173604,6.05180017258629,0,28,NA,NA,NA,"ok"
+"pair0077.txt","IGCI_smaller",8401,"Y -> X","X -> Y",FALSE,0.5,2.42022914173604,6.05180017258629,0,28,NA,NA,NA,"ok"
+"pair0077.txt","Tetrad_LiNGAM",8401,"Y -> X","X -> Y",FALSE,0.5,NA,NA,NA,NA,0.663132274251766,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -42823.824782
+
+","ok"
+"pair0078.txt","IGCI_negative",721,"X -> Y","ambiguous",NA,0.3333,4.37818417998065,4.59682068517258,0,0,NA,NA,NA,"ok"
+"pair0078.txt","IGCI_smaller",721,"X -> Y","X -> Y",TRUE,0.3333,4.37818417998065,4.59682068517258,0,0,NA,NA,NA,"ok"
+"pair0078.txt","Tetrad_LiNGAM",721,"X -> Y","Y -> X",FALSE,0.3333,NA,NA,NA,NA,0,0.80596383483674,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -3342.747024
+
+","ok"
+"pair0079.txt","IGCI_negative",721,"Y -> X","ambiguous",NA,0.3333,4.66542740137485,4.80664176016645,0,0,NA,NA,NA,"ok"
+"pair0079.txt","IGCI_smaller",721,"Y -> X","X -> Y",FALSE,0.3333,4.66542740137485,4.80664176016645,0,0,NA,NA,NA,"ok"
+"pair0079.txt","Tetrad_LiNGAM",721,"Y -> X","X -> Y",FALSE,0.3333,NA,NA,NA,NA,0.838112646245292,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -3224.864293
+
+","ok"
+"pair0080.txt","IGCI_negative",721,"Y -> X","ambiguous",NA,0.3334,4.62847302362838,5.2366283108982,0,0,NA,NA,NA,"ok"
+"pair0080.txt","IGCI_smaller",721,"Y -> X","X -> Y",FALSE,0.3334,4.62847302362838,5.2366283108982,0,0,NA,NA,NA,"ok"
+"pair0080.txt","Tetrad_LiNGAM",721,"Y -> X","Y -> X",TRUE,0.3334,NA,NA,NA,NA,0,0.599532278355793,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -3777.658146
+
+","ok"
+"pair0084.txt","IGCI_negative",3102,"Y -> X","ambiguous",NA,1,4.22674872870284,4.40210563837091,0,1,NA,NA,NA,"ok"
+"pair0084.txt","IGCI_smaller",3102,"Y -> X","X -> Y",FALSE,1,4.22674872870284,4.40210563837091,0,1,NA,NA,NA,"ok"
+"pair0084.txt","Tetrad_LiNGAM",3102,"Y -> X","Y -> X",TRUE,1,NA,NA,NA,NA,0,0.994740828327554,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -3477.584996
+
+","ok"
+"pair0085.txt","IGCI_negative",994,"X -> Y","X -> Y",TRUE,1,-0.911252282662954,2.93523415932652,0,26,NA,NA,NA,"ok"
+"pair0085.txt","IGCI_smaller",994,"X -> Y","X -> Y",TRUE,1,-0.911252282662954,2.93523415932652,0,26,NA,NA,NA,"ok"
+"pair0085.txt","Tetrad_LiNGAM",994,"X -> Y","Y -> X",FALSE,1,NA,NA,NA,NA,0,-0.204672378094948,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -5606.064605
+
+","ok"
+"pair0086.txt","IGCI_negative",666,"X -> Y","ambiguous",NA,1,0.985041867368204,1.51155478924628,2,9,NA,NA,NA,"ok"
+"pair0086.txt","IGCI_smaller",666,"X -> Y","X -> Y",TRUE,1,0.985041867368204,1.51155478924628,2,9,NA,NA,NA,"ok"
+"pair0086.txt","Tetrad_LiNGAM",666,"X -> Y","Y -> X",FALSE,1,NA,NA,NA,NA,0,0.632777486804013,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -3445.891367
+
+","ok"
+"pair0087.txt","IGCI_negative",7753,"X -> Y","ambiguous",NA,1,1.40863487165993,3.63643257016223,140,3,NA,NA,NA,"ok"
+"pair0087.txt","IGCI_smaller",7753,"X -> Y","X -> Y",TRUE,1,1.40863487165993,3.63643257016223,140,3,NA,NA,NA,"ok"
+"pair0087.txt","Tetrad_LiNGAM",7753,"X -> Y","X -> Y",TRUE,1,NA,NA,NA,NA,-0.227668029262318,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -43600.429251
+
+","ok"
+"pair0088.txt","IGCI_negative",261,"X -> Y","ambiguous",NA,1,2.65822072574147,4.67846646417399,0,2,NA,NA,NA,"ok"
+"pair0088.txt","IGCI_smaller",261,"X -> Y","X -> Y",TRUE,1,2.65822072574147,4.67846646417399,0,2,NA,NA,NA,"ok"
+"pair0088.txt","Tetrad_LiNGAM",261,"X -> Y","X -> Y",TRUE,1,NA,NA,NA,NA,-0.487235862621534,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1416.200119
+
+","ok"
+"pair0089.txt","IGCI_negative",131,"Y -> X","ambiguous",NA,0.25,2.90077651284439,2.92338651784282,0,0,NA,NA,NA,"ok"
+"pair0089.txt","IGCI_smaller",131,"Y -> X","X -> Y",FALSE,0.25,2.90077651284439,2.92338651784282,0,0,NA,NA,NA,"ok"
+"pair0089.txt","Tetrad_LiNGAM",131,"Y -> X","Y -> X",TRUE,0.25,NA,NA,NA,NA,0,0.639089234270094,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -679.626112
+
+","ok"
+"pair0090.txt","IGCI_negative",126,"Y -> X","ambiguous",NA,0.25,3.18010662094747,2.57777724844539,0,0,NA,NA,NA,"ok"
+"pair0090.txt","IGCI_smaller",126,"Y -> X","Y -> X",TRUE,0.25,3.18010662094747,2.57777724844539,0,0,NA,NA,NA,"ok"
+"pair0090.txt","Tetrad_LiNGAM",126,"Y -> X","X -> Y",FALSE,0.25,NA,NA,NA,NA,0.40778808830976,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -697.065556
+
+","ok"
+"pair0091.txt","IGCI_negative",149,"X -> Y","ambiguous",NA,0.25,3.06903475719987,3.20240328071777,0,2,NA,NA,NA,"ok"
+"pair0091.txt","IGCI_smaller",149,"X -> Y","X -> Y",TRUE,0.25,3.06903475719987,3.20240328071777,0,2,NA,NA,NA,"ok"
+"pair0091.txt","Tetrad_LiNGAM",149,"X -> Y","X -> Y",TRUE,0.25,NA,NA,NA,NA,0.745555081410956,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -729.763166
+
+","ok"
+"pair0092.txt","IGCI_negative",150,"Y -> X","ambiguous",NA,0.25,2.90471097442679,2.57384524701471,3,0,NA,NA,NA,"ok"
+"pair0092.txt","IGCI_smaller",150,"Y -> X","Y -> X",TRUE,0.25,2.90471097442679,2.57384524701471,3,0,NA,NA,NA,"ok"
+"pair0092.txt","Tetrad_LiNGAM",150,"Y -> X","Y -> X",TRUE,0.25,NA,NA,NA,NA,0,0.867444412858033,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -646.946407
+
+","ok"
+"pair0093.txt","IGCI_negative",432,"X -> Y","ambiguous",NA,1,3.90406874032008,4.50431847647421,0,0,NA,NA,NA,"ok"
+"pair0093.txt","IGCI_smaller",432,"X -> Y","X -> Y",TRUE,1,3.90406874032008,4.50431847647421,0,0,NA,NA,NA,"ok"
+"pair0093.txt","Tetrad_LiNGAM",432,"X -> Y","Y -> X",FALSE,1,NA,NA,NA,NA,0,0.87443662559876,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1833.047232
+
+","ok"
+"pair0094.txt","IGCI_negative",9504,"X -> Y","X -> Y",TRUE,0.3333,-0.950536389846088,2.11437593021925,4,22,NA,NA,NA,"ok"
+"pair0094.txt","IGCI_smaller",9504,"X -> Y","X -> Y",TRUE,0.3333,-0.950536389846088,2.11437593021925,4,22,NA,NA,NA,"ok"
+"pair0094.txt","Tetrad_LiNGAM",9504,"X -> Y","ambiguous",NA,0.3333,NA,NA,NA,NA,0,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+
+Graph Attributes:
+BIC: -53942.367278
+
+","ok"
+"pair0095.txt","IGCI_negative",9504,"X -> Y","X -> Y",TRUE,0.3333,-1.22646363363482,9.18537161127793,0,491,NA,NA,NA,"ok"
+"pair0095.txt","IGCI_smaller",9504,"X -> Y","X -> Y",TRUE,0.3333,-1.22646363363482,9.18537161127793,0,491,NA,NA,NA,"ok"
+"pair0095.txt","Tetrad_LiNGAM",9504,"X -> Y","X -> Y",TRUE,0.3333,NA,NA,NA,NA,0.180397297851487,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -53637.091746
+
+","ok"
+"pair0096.txt","IGCI_negative",9504,"X -> Y","X -> Y",TRUE,0.3333,-0.0602551571990643,8.52418486999609,0,247,NA,NA,NA,"ok"
+"pair0096.txt","IGCI_smaller",9504,"X -> Y","X -> Y",TRUE,0.3333,-0.0602551571990643,8.52418486999609,0,247,NA,NA,NA,"ok"
+"pair0096.txt","Tetrad_LiNGAM",9504,"X -> Y","X -> Y",TRUE,0.3333,NA,NA,NA,NA,0.384834254537473,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -52428.196335
+
+","ok"
+"pair0097.txt","IGCI_negative",202,"X -> Y","ambiguous",NA,0.2,1.45447450524567,2.97454450323375,1,2,NA,NA,NA,"ok"
+"pair0097.txt","IGCI_smaller",202,"X -> Y","X -> Y",TRUE,0.2,1.45447450524567,2.97454450323375,1,2,NA,NA,NA,"ok"
+"pair0097.txt","Tetrad_LiNGAM",202,"X -> Y","X -> Y",TRUE,0.2,NA,NA,NA,NA,0.405308773321142,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1115.560509
+
+","ok"
+"pair0098.txt","IGCI_negative",94,"X -> Y","ambiguous",NA,0.2,0.496779532353608,1.99767625066288,0,6,NA,NA,NA,"ok"
+"pair0098.txt","IGCI_smaller",94,"X -> Y","X -> Y",TRUE,0.2,0.496779532353608,1.99767625066288,0,6,NA,NA,NA,"ok"
+"pair0098.txt","Tetrad_LiNGAM",94,"X -> Y","X -> Y",TRUE,0.2,NA,NA,NA,NA,0.967871713009003,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -278.523997
+
+","ok"
+"pair0099.txt","IGCI_negative",2287,"Y -> X","Y -> X",TRUE,1,1.12316821538539,-0.492224152172752,10,1,NA,NA,NA,"ok"
+"pair0099.txt","IGCI_smaller",2287,"Y -> X","Y -> X",TRUE,1,1.12316821538539,-0.492224152172752,10,1,NA,NA,NA,"ok"
+"pair0099.txt","Tetrad_LiNGAM",2287,"Y -> X","X -> Y",FALSE,1,NA,NA,NA,NA,0.355327745264201,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -12679.508491
+
+","ok"
+"pair0100.txt","IGCI_negative",209,"X -> Y","ambiguous",NA,1,2.25051563381659,2.94754255506702,0,5,NA,NA,NA,"ok"
+"pair0100.txt","IGCI_smaller",209,"X -> Y","X -> Y",TRUE,1,2.25051563381659,2.94754255506702,0,5,NA,NA,NA,"ok"
+"pair0100.txt","Tetrad_LiNGAM",209,"X -> Y","X -> Y",TRUE,1,NA,NA,NA,NA,-0.701777712739091,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -1049.822219
+
+","ok"
+"pair0101.txt","IGCI_negative",300,"X -> Y","Y -> X",FALSE,0.5,1.18482749320395,-0.0291680856950104,20,4,NA,NA,NA,"ok"
+"pair0101.txt","IGCI_smaller",300,"X -> Y","Y -> X",FALSE,0.5,1.18482749320395,-0.0291680856950104,20,4,NA,NA,NA,"ok"
+"pair0101.txt","Tetrad_LiNGAM",300,"X -> Y","X -> Y",TRUE,0.5,NA,NA,NA,NA,0.963002460907929,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -921.701409
+
+","ok"
+"pair0102.txt","IGCI_negative",109,"X -> Y","ambiguous",NA,0.2,3.62240567003461,1.87969023108356,1,0,NA,NA,NA,"ok"
+"pair0102.txt","IGCI_smaller",109,"X -> Y","Y -> X",FALSE,0.2,3.62240567003461,1.87969023108356,1,0,NA,NA,NA,"ok"
+"pair0102.txt","Tetrad_LiNGAM",109,"X -> Y","Y -> X",FALSE,0.2,NA,NA,NA,NA,0,0.469747354237227,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -596.173630
+
+","ok"
+"pair0103.txt","IGCI_negative",109,"X -> Y","ambiguous",NA,0.2,3.49211563096955,2.09796840378733,2,0,NA,NA,NA,"ok"
+"pair0103.txt","IGCI_smaller",109,"X -> Y","Y -> X",FALSE,0.2,3.49211563096955,2.09796840378733,2,0,NA,NA,NA,"ok"
+"pair0103.txt","Tetrad_LiNGAM",109,"X -> Y","ambiguous",NA,0.2,NA,NA,NA,NA,0,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+
+Graph Attributes:
+BIC: -618.657200
+
+","ok"
+"pair0104.txt","IGCI_negative",109,"X -> Y","ambiguous",NA,0.2,1.99291150447052,2.00593155325068,1,1,NA,NA,NA,"ok"
+"pair0104.txt","IGCI_smaller",109,"X -> Y","X -> Y",TRUE,0.2,1.99291150447052,2.00593155325068,1,1,NA,NA,NA,"ok"
+"pair0104.txt","Tetrad_LiNGAM",109,"X -> Y","ambiguous",NA,0.2,NA,NA,NA,NA,0,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+
+Graph Attributes:
+BIC: -618.657200
+
+","ok"
+"pair0106.txt","IGCI_negative",114,"Y -> X","ambiguous",NA,1,3.18248379112921,1.37956987783404,2,0,NA,NA,NA,"ok"
+"pair0106.txt","IGCI_smaller",114,"Y -> X","Y -> X",TRUE,1,3.18248379112921,1.37956987783404,2,0,NA,NA,NA,"ok"
+"pair0106.txt","Tetrad_LiNGAM",114,"Y -> X","X -> Y",FALSE,1,NA,NA,NA,NA,-0.870316452173236,0,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. X --> Y
+
+Graph Attributes:
+BIC: -490.285424
+
+","ok"
+"pair0107.txt","IGCI_negative",240,"X -> Y","Y -> X",FALSE,1,1.94591014905531,-1.13497993283898,10,0,NA,NA,NA,"ok"
+"pair0107.txt","IGCI_smaller",240,"X -> Y","Y -> X",FALSE,1,1.94591014905531,-1.13497993283898,10,0,NA,NA,NA,"ok"
+"pair0107.txt","Tetrad_LiNGAM",240,"X -> Y","Y -> X",FALSE,1,NA,NA,NA,NA,0,0.407997898639006,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -1323.963312
+
+","ok"
+"pair0108.txt","IGCI_negative",112,"Y -> X","ambiguous",NA,1,2.43652660487545,0.383680602642698,1,1,NA,NA,NA,"ok"
+"pair0108.txt","IGCI_smaller",112,"Y -> X","Y -> X",TRUE,1,2.43652660487545,0.383680602642698,1,1,NA,NA,NA,"ok"
+"pair0108.txt","Tetrad_LiNGAM",112,"Y -> X","Y -> X",TRUE,1,NA,NA,NA,NA,0,-0.756834831122655,"Graph Nodes:
+X;Y
+
+Graph Edges:
+1. Y --> X
+
+Graph Attributes:
+BIC: -545.146899
+
+","ok"

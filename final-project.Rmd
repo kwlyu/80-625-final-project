@@ -2,12 +2,14 @@
 title: "Final Project"
 author: "Kunwu Lyu"
 date: "`r Sys.Date()`"
-output: html_document
+output: pdf_document
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
+
+## Data Cleaning
 
 ```{r Data Wrangling}
 pairs_dir <- "pairs"
@@ -225,14 +227,132 @@ if (length(failures)) {
 ```
 
 
-```{r Simulation w/o noise}
-# set.seed(47)
 
-n <- 10000L
+
+## Simulated Data
+
+```{r Inference Algorithm}
+# Assumes numeric, finite, cleaned, equal-length vectors.
+igci_slope_score <- function(input, output) {
+  empty_score <- function(used = 0L, dropped = NA_integer_) {
+    score <- NA_real_
+    attr(score, "intervals_used") <- as.integer(used)
+    attr(score, "intervals_dropped") <- as.integer(dropped)
+    score
+  }
+
+  if (length(input) < 3L ||
+      diff(range(input)) == 0 ||
+      diff(range(output)) == 0) {
+    return(empty_score())
+  }
+
+  input <- (input - min(input)) / diff(range(input))
+  output <- (output - min(output)) / diff(range(output))
+
+  # Sort by the input.
+  ord <- order(input)
+  input <- input[ord]
+  output <- output[ord]
+
+  # Collapse tied input values to their median output.
+  unique_input <- unique(input)
+  group <- match(input, unique_input)
+
+  output_at_unique_input <- vapply(
+    seq_along(unique_input),
+    function(i) median(output[group == i]),
+    numeric(1)
+  )
+
+  counts <- tabulate(group, nbins = length(unique_input))
+
+  dx <- diff(unique_input)
+  dy <- diff(output_at_unique_input)
+  weights <- counts[-length(counts)]
+
+  valid <- is.finite(dx) & dx > 0 & is.finite(dy) & dy != 0
+
+  if (!any(valid)) {
+    return(empty_score(used = 0L, dropped = sum(!valid)))
+  }
+
+  score <- sum(
+    weights[valid] * log(abs(dy[valid] / dx[valid]))
+  ) / sum(weights[valid])
+
+  attr(score, "intervals_used") <- sum(valid)
+  attr(score, "intervals_dropped") <- sum(!valid)
+  score
+}
+
+
+causal_igci_slope <- function(
+    x, y,
+    tol = 1e-8,
+    rule = c("negative", "smaller")
+) {
+  rule <- match.arg(rule)
+
+  score_xy <- igci_slope_score(x, y)
+  score_yx <- igci_slope_score(y, x)
+
+  margin <- abs(score_xy - score_yx)
+
+  direction <- if (!is.finite(score_xy) || !is.finite(score_yx)) {
+    "ambiguous"
+  } else if (rule == "negative") {
+    xy_negative <- score_xy < -tol
+    yx_negative <- score_yx < -tol
+
+    if (xy_negative && !yx_negative) {
+      "X -> Y"
+    } else if (yx_negative && !xy_negative) {
+      "Y -> X"
+    } else {
+      "ambiguous"
+    }
+  } else if (score_xy < score_yx - tol) {
+    "X -> Y"
+  } else if (score_yx < score_xy - tol) {
+    "Y -> X"
+  } else {
+    "ambiguous"
+  }
+
+  rho <- if (length(x) > 1L &&
+             length(unique(x)) > 1L &&
+             length(unique(y)) > 1L) {
+    suppressWarnings(cor(x, y, method = "spearman"))
+  } else {
+    NA_real_
+  }
+
+  list(
+    n = length(x),
+    spearman_rho = rho,
+    score_x_to_y = as.numeric(score_xy),
+    score_y_to_x = as.numeric(score_yx),
+    score_margin = margin,
+    intervals_used_x_to_y = attr(score_xy, "intervals_used"),
+    intervals_dropped_x_to_y = attr(score_xy, "intervals_dropped"),
+    intervals_used_y_to_x = attr(score_yx, "intervals_used"),
+    intervals_dropped_y_to_x = attr(score_yx, "intervals_dropped"),
+    direction = direction
+  )
+}
+```
+
+```{r Simulation w/o noise}
+set.seed(498621947)
+
+n <- 1000
 
 # Generate X, then generate Y conditional on X.
 X <- runif(n)
-Y <- X 
+Y <- X^2
+
+
 
 # Empirical joint sample
 joint <- data.frame(X = X, Y = Y)
@@ -260,52 +380,238 @@ plot(joint$X, joint$Y,
      main = "Simulated joint sample: Y = X^2")
 ```
 
+```{r}
+library(ggplot2)
+library(patchwork)
 
-```{r simulation with noise}
-set.seed(52)
+# Scale as in the IGCI scorer and sort by X
+sim <- data.frame(
+  x = (X - min(X)) / diff(range(X)),
+  y = (Y - min(Y)) / diff(range(Y))
+)
+sim <- sim[order(sim$x), ]
 
-n <- 500L
-B <- 100L
-noise_ratios <- c(0, 0.01, 0.05, 0.1, 0.25, 0.5, 1)
+# Select adjacent secants spread across the sample
+idx <- unique(round(seq(1, nrow(sim) - 1, length.out = 20)))
 
-noise_test <- do.call(rbind, lapply(noise_ratios, function(ratio) {
-  sims <- replicate(B, {
-    X <- runif(n)
-    signal <- X^2
-    Y <- signal + rnorm(n, mean = 0, sd = ratio * sd(signal))
+secants <- data.frame(
+  x0 = sim$x[idx],
+  x1 = sim$x[idx + 1],
+  y0 = sim$y[idx],
+  y1 = sim$y[idx + 1]
+)
 
-    fit <- causal_igci_slope(X, Y)
+secants$slope <- (secants$y1 - secants$y0) /
+                 (secants$x1 - secants$x0)
+secants$x_mid <- (secants$x0 + secants$x1) / 2
 
-    c(
-      correct = as.numeric(fit$direction == "X -> Y"),
-      decisive = as.numeric(fit$direction != "ambiguous"),
-      margin = fit$score_y_to_x - fit$score_x_to_y
+# Extend each secant for visibility; offset it vertically without changing its slope.
+half_width <- 0.02
+secants$x_start <- pmax(0, secants$x_mid - half_width)
+secants$x_end   <- pmin(1, secants$x_mid + half_width)
+secants$offset <- seq(-0.035, 0.035, length.out = nrow(secants)) +
+                  runif(nrow(secants), -0.003, 0.003)
+secants$y_start <- secants$y0 +
+  secants$slope * (secants$x_start - secants$x0) + secants$offset
+secants$y_end <- secants$y0 +
+  secants$slope * (secants$x_end - secants$x0) + secants$offset
+
+# Theoretical curve, using the same scaled coordinates
+x_grid <- seq(0, 1, length.out = 300)
+raw_x <- min(X) + x_grid * diff(range(X))
+curve_data <- data.frame(
+  x = x_grid,
+  y = (raw_x^2 - min(Y)) / diff(range(Y))
+)
+
+p_sample <- ggplot(sim, aes(x, y)) +
+  geom_point(alpha = 0.35, size = 1) +
+  geom_line(data = curve_data, color = "black", linewidth = 1) +
+  geom_segment(
+    data = secants,
+    aes(x = x_start, y = y_start, xend = x_end, yend = y_end),
+    inherit.aes = FALSE,
+    color = "#D55E00",
+    linewidth = 0.8
+  ) +
+  coord_cartesian(xlim = c(0, 1), ylim = c(-0.06, 1.07)) +
+  labs(
+    title = "Sample and selected secants",
+    subtitle = "Secants are vertically offset for visibility",
+    x = "Scaled X", y = "Scaled Y"
+  ) +
+  theme_minimal()
+
+# Empirical and theoretical marginal densities
+marginals <- data.frame(
+  value = c(X, Y),
+  variable = factor(rep(c("X", "Y"), each = length(X)),
+                    levels = c("X", "Y"))
+)
+
+density_grid <- seq(0.01, 1, length.out = 400)
+theory <- data.frame(
+  value = rep(density_grid, 2),
+  density = c(rep(1, length(density_grid)),
+              1 / (2 * sqrt(density_grid))),
+  variable = factor(rep(c("X", "Y"), each = length(density_grid)),
+                    levels = c("X", "Y"))
+)
+
+p_density <- ggplot(marginals, aes(value, color = variable, fill = variable)) +
+  geom_density(alpha = 0.15, linewidth = 1) +
+  geom_line(
+    data = theory,
+    aes(value, density, color = variable),
+    inherit.aes = FALSE,
+    linetype = "dashed",
+    linewidth = 1
+  ) +
+  coord_cartesian(xlim = c(0, 1)) +
+  labs(
+    title = "Marginal densities",
+    subtitle = "Solid: sample; dashed: theoretical",
+    x = "Value", y = "Density", color = NULL, fill = NULL
+  ) +
+  scale_color_manual(values = c(X = "#0072B2", Y = "#D55E00")) +
+  scale_fill_manual(values = c(X = "#0072B2", Y = "#D55E00")) +
+  theme_minimal()
+
+p_sample + p_density
+```
+
+
+```{r}
+set.seed(146461392)
+
+n <- 1000
+n_polynomials <- 100
+rules <- c("negative", "smaller")
+random_poly_transform <- function(x, degree = 3, mean = 0, sd = 1) {
+  weights <- rnorm(degree + 1, mean = mean, sd = sd)
+
+  x_poly <- outer(x, 0:degree, `^`)
+  y <- as.vector(x_poly %*% weights)
+
+  list(y = y, weights = weights)
+}
+
+simulation_results <- do.call(rbind, lapply(seq_len(n_polynomials), function(i) {
+  X <- runif(n)
+  poly <- random_poly_transform(X, degree = 5)
+  Y <- poly$y
+
+  # Check whether this polynomial is monotone over the sampled X values.
+  dy <- diff(Y[order(X)])
+  monotone_on_sample <- all(dy >= 0) || all(dy <= 0)
+
+  do.call(rbind, lapply(rules, function(rule) {
+    fit <- causal_igci_slope(X, Y, rule = rule)
+
+    data.frame(
+      polynomial = i,
+      coefficients = paste(round(poly$weights, 3), collapse = ", "),
+      monotone_on_sample = monotone_on_sample,
+      rule = rule,
+      predicted_direction = fit$direction,
+      correct = fit$direction == "X -> Y",
+      decisive = fit$direction != "ambiguous",
+      score_x_to_y = fit$score_x_to_y,
+      score_y_to_x = fit$score_y_to_x
     )
-  })
+  }))
+}))
 
-  sims <- as.data.frame(t(sims))
+# Accuracy and coverage, reported separately for monotone and nonmonotone samples.
+groups <- split(
+  simulation_results,
+  list(simulation_results$rule, simulation_results$monotone_on_sample),
+  drop = TRUE
+)
+
+summary_results <- do.call(rbind, lapply(groups, function(d) {
+  resolved <- d$decisive
 
   data.frame(
-    noise_sd_over_signal_sd = ratio,
-    accuracy_all = mean(sims$correct),
-    coverage = mean(sims$decisive),
-    accuracy_when_decisive = if (any(sims$decisive == 1)) {
-      mean(sims$correct[sims$decisive == 1])
+    rule = d$rule[1],
+    monotone_on_sample = d$monotone_on_sample[1],
+    polynomials = nrow(d),
+    coverage = mean(resolved),
+    accuracy_all_ambiguous_wrong = mean(d$correct),
+    accuracy_when_decisive = if (any(resolved)) {
+      mean(d$correct[resolved])
     } else {
       NA_real_
-    },
-    mean_score_margin = mean(sims$margin, na.rm = TRUE)
+    }
   )
+}))
+
+summary_results
+```
+
+
+```{r simulation with noise}
+set.seed(9469152)
+
+n <- 1000
+B <- 100
+noise_ratios <- c(1, 5, 10)
+noise_types <- c("Gaussian", "Uniform", "Exponential")
+rules <- c("negative", "smaller")
+
+noise_test <- do.call(rbind, lapply(noise_types, function(noise_type) {
+  do.call(rbind, lapply(noise_ratios, function(ratio) {
+    do.call(rbind, lapply(rules, function(rule) {
+
+      sims <- replicate(B, {
+        X <- runif(n)
+        signal <- X^2
+
+        noise <- switch(
+          noise_type,
+          Gaussian = rnorm(n, 0, 10),
+          Uniform = runif(n, min = -sqrt(3), max = sqrt(3)),
+          Exponential = rexp(n) - 1
+        )
+        noise <- as.numeric(scale(noise))
+
+        Y <- signal + ratio * sd(signal) * noise
+        fit <- causal_igci_slope(X, Y, rule = rule)
+
+        c(
+          correct = as.numeric(fit$direction == "X -> Y"),
+          decisive = as.numeric(fit$direction != "ambiguous"),
+          margin = fit$score_y_to_x - fit$score_x_to_y
+        )
+      })
+
+      sims <- as.data.frame(t(sims))
+
+      data.frame(
+        noise_type = noise_type,
+        noise_sd_over_signal_sd = ratio,
+        rule = rule,
+        accuracy_all = mean(sims$correct),
+        coverage = mean(sims$decisive),
+        accuracy_when_decisive = if (any(sims$decisive == 1)) {
+          mean(sims$correct[sims$decisive == 1])
+        } else {
+          NA_real_
+        },
+        mean_score_margin = mean(sims$margin, na.rm = TRUE)
+      )
+    }))
+  }))
 }))
 
 noise_test
 ```
 
 ```{r simulation with non-elementary functions}
-set.seed(50)
+set.seed(555148960)
 
-n <- 500L
-B <- 100L
+n <- 1000
+B <- 100
 
 # Y = f(X) + Gaussian noise, with X -> Y as the generating direction.
 # eps near 0 makes f nearly linear; eps = 1 gives f(x) = x^2.
@@ -346,263 +652,11 @@ stress_test
 ```
 
 
-```{r LiNGAM}
-# If TetradSearch is already loaded in R, skip this setup block.
-library(reticulate)
 
-# Change this to the root of your py-tetrad checkout.
-tetrad_repo <- path.expand("~/py-tetrad")
-
-stopifnot(file.exists(file.path(
-  tetrad_repo, "pytetrad", "tools", "TetradSearch.py"
-)))
-
-# Make the checkout importable to the Python selected by reticulate.
-sys <- reticulate::import("sys", convert = FALSE)
-sys$path$insert(0L, tetrad_repo)
-
-reticulate::py_require(c("networkx", "numpy", "pandas", "JPype1"))
-reticulate::source_python(file.path(
-  tetrad_repo, "pytetrad", "tools", "TetradSearch.py"
-))
-
-
-# Run ICA-LiNGAM on one pair.
-run_lingam_one <- function(pair, folder = "pairs",
-                           standardize = TRUE,
-                           ica_a = 1.1,
-                           ica_max_iter = 5000,
-                           ica_tolerance = 1e-8,
-                           threshold_b = 0.1) {
-
-  error_row <- function(message) {
-    data.frame(
-      pair = pair,
-      predicted_lingam = "ambiguous",
-      bhat_y_from_x = NA_real_,
-      bhat_x_from_y = NA_real_,
-      lingam_status = paste("error:", message),
-      stringsAsFactors = FALSE
-    )
-  }
-
-  tryCatch({
-    dat <- read.table(
-      file.path(folder, pair),
-      header = FALSE
-    )
-
-    if (ncol(dat) != 2L) {
-      stop("Not a two-column pair.")
-    }
-
-    x <- suppressWarnings(as.numeric(as.character(dat[[1L]])))
-    y <- suppressWarnings(as.numeric(as.character(dat[[2L]])))
-
-    keep <- is.finite(x) & is.finite(y)
-    x <- x[keep]
-    y <- y[keep]
-
-    if (length(x) < 3L || sd(x) == 0 || sd(y) == 0) {
-      stop("Too few usable rows or a constant variable.")
-    }
-
-    # Standardizing makes Tetrad's absolute coefficient threshold
-    # comparable across pairs measured on different scales.
-    if (standardize) {
-      x <- as.numeric(scale(x))
-      y <- as.numeric(scale(y))
-    }
-
-    d <- data.frame(X = x, Y = y)
-
-    ts <- TetradSearch(d)
-    ts$run_lingam(
-      ica_a = ica_a,
-      ica_max_iter = ica_max_iter,
-      ica_tolerance = ica_tolerance,
-      threshold_b = threshold_b
-    )
-
-    bhat_raw <- ts$get_bhat()
-    if (reticulate::is_py_object(bhat_raw)) {
-      bhat_raw <- reticulate::py_to_r(bhat_raw)
-    }
-    bhat <- as.matrix(bhat_raw)
-
-    if (!identical(dim(bhat), c(2L, 2L))) {
-      stop("Tetrad returned a coefficient matrix that is not 2 by 2.")
-    }
-
-    # Tetrad defines B[i, j] as the coefficient for j -> i.
-    # Preserve/reorder labels when available; otherwise use input order X, Y.
-    if (!is.null(rownames(bhat)) &&
-        setequal(rownames(bhat), c("X", "Y"))) {
-      bhat <- bhat[c("X", "Y"), , drop = FALSE]
-    } else {
-      rownames(bhat) <- c("X", "Y")
-    }
-
-    if (!is.null(colnames(bhat)) &&
-        setequal(colnames(bhat), c("X", "Y"))) {
-      bhat <- bhat[, c("X", "Y"), drop = FALSE]
-    } else {
-      colnames(bhat) <- c("X", "Y")
-    }
-
-    # Row Y, column X is X -> Y; row X, column Y is Y -> X.
-    b_y_from_x <- unname(bhat["Y", "X"])
-    b_x_from_y <- unname(bhat["X", "Y"])
-
-    edge_xy <- is.finite(b_y_from_x) && abs(b_y_from_x) > 1e-12
-    edge_yx <- is.finite(b_x_from_y) && abs(b_x_from_y) > 1e-12
-
-    direction <- if (edge_xy && !edge_yx) {
-      "X -> Y"
-    } else if (edge_yx && !edge_xy) {
-      "Y -> X"
-    } else {
-      # No edge or two surviving directions: don't force a direction.
-      "ambiguous"
-    }
-
-    data.frame(
-      pair = pair,
-      predicted_lingam = direction,
-      bhat_y_from_x = b_y_from_x,
-      bhat_x_from_y = b_x_from_y,
-      lingam_status = "ok",
-      stringsAsFactors = FALSE
-    )
-  }, error = function(e) {
-    error_row(conditionMessage(e))
-  })
-}
-
-
-# Run LiNGAM on the same bivariate pairs that the IGCI runner scored.
-eligible <- results$status == "ok" &
-  results$truth_direction %in% c("X -> Y", "Y -> X")
-eligible[is.na(eligible)] <- FALSE
-
-lingam_results <- do.call(
-  rbind,
-  lapply(results$pair[eligible], run_lingam_one, folder = "pairs")
-)
-
-# Join predictions with the existing IGCI output and Tübingen truth/weights.
-comparison <- merge(
-  results[
-    eligible,
-    c("pair", "truth_direction", "weight", "predicted_direction")
-  ],
-  lingam_results,
-  by = "pair",
-  all.x = TRUE,
-  sort = FALSE
-)
-
-# Keep the order from the IGCI results table.
-comparison <- comparison[
-  match(results$pair[eligible], comparison$pair),
-  ,
-  drop = FALSE
-]
-
-
-# Summarize both methods on this same set of pairs.
-evaluate_method <- function(method, prediction, truth, weight) {
-  eligible_truth <- !is.na(truth) &
-    truth %in% c("X -> Y", "Y -> X")
-
-  decisive <- eligible_truth &
-    prediction %in% c("X -> Y", "Y -> X")
-
-  correct <- !is.na(prediction) &
-    !is.na(truth) &
-    prediction == truth
-  correct[is.na(correct)] <- FALSE
-
-  weighted <- eligible_truth &
-    is.finite(weight) &
-    weight > 0
-
-  weighted_decisive <- weighted & decisive
-
-  data.frame(
-    method = method,
-    n_pairs = sum(eligible_truth),
-    coverage = if (any(eligible_truth)) {
-      mean(decisive[eligible_truth])
-    } else {
-      NA_real_
-    },
-    accuracy_all_ambiguous_wrong = if (any(eligible_truth)) {
-      mean(correct[eligible_truth])
-    } else {
-      NA_real_
-    },
-    accuracy_when_decisive = if (any(decisive)) {
-      mean(correct[decisive])
-    } else {
-      NA_real_
-    },
-    weighted_accuracy_all_ambiguous_wrong = if (any(weighted)) {
-      sum(weight[weighted] * as.numeric(correct[weighted])) /
-        sum(weight[weighted])
-    } else {
-      NA_real_
-    },
-    weighted_accuracy_when_decisive = if (any(weighted_decisive)) {
-      sum(weight[weighted_decisive] *
-            as.numeric(correct[weighted_decisive])) /
-        sum(weight[weighted_decisive])
-    } else {
-      NA_real_
-    },
-    stringsAsFactors = FALSE
-  )
-}
-
-comparison$correct_igci <- comparison$predicted_direction ==
-  comparison$truth_direction
-comparison$correct_lingam <- comparison$predicted_lingam ==
-  comparison$truth_direction
-
-metrics <- rbind(
-  evaluate_method(
-    "IGCI adjacent slopes",
-    comparison$predicted_direction,
-    comparison$truth_direction,
-    comparison$weight
-  ),
-  evaluate_method(
-    "Tetrad ICA-LiNGAM",
-    comparison$predicted_lingam,
-    comparison$truth_direction,
-    comparison$weight
-  )
-)
-
-metrics
-comparison[, c(
-  "pair",
-  "truth_direction",
-  "weight",
-  "predicted_direction",
-  "predicted_lingam",
-  "bhat_y_from_x",
-  "bhat_x_from_y",
-  "lingam_status"
-)]
-
-# Optional: save the pair-level results.
-write.csv(comparison, "igci_vs_tetrad_lingam.csv", row.names = FALSE)
-```
 
 
 ```{r  sim vis}
-set.seed(51)
+set.seed(499493851)
 
 n_plot <- 500L
 curvatures <- c(0.05, 0.1, 0.5, 1)
@@ -654,6 +708,8 @@ par(old_par)
 ```
 
 
+
+## Tubingen data
 ```{r EDA}
 library(ggplot2)
 library(broom)
@@ -687,145 +743,13 @@ ggplot(data = data1, mapping = aes(x = log(V1), y = V2)) +
 ```
 
 
+## IGCI 
+
 ```{r}
-# IGCI adjacent-slope score.
-# Input and output are separately scaled to [0, 1].
-igci_slope_score <- function(input, output) {
-  input <- suppressWarnings(as.numeric(as.character(input)))
-  output <- suppressWarnings(as.numeric(as.character(output)))
 
-  ok <- is.finite(input) & is.finite(output)
-  input <- input[ok]
-  output <- output[ok]
-
-  empty_score <- function(used = 0L, dropped = NA_integer_) {
-    score <- NA_real_
-    attr(score, "intervals_used") <- as.integer(used)
-    attr(score, "intervals_dropped") <- as.integer(dropped)
-    score
-  }
-
-  if (length(input) < 3L ||
-      diff(range(input)) == 0 ||
-      diff(range(output)) == 0) {
-    return(empty_score())
-  }
-
-  input <- (input - min(input)) / diff(range(input))
-  output <- (output - min(output)) / diff(range(output))
-
-  # Sort by the input for this direction.
-  ord <- order(input)
-  input <- input[ord]
-  output <- output[ord]
-
-  # Collapse repeated input values; use the median output at each value.
-  # The count of observations at each input value weights the intervals.
-  unique_input <- unique(input)
-  group <- match(input, unique_input)
-  output_at_unique_input <- vapply(
-    seq_along(unique_input),
-    function(i) median(output[group == i]),
-    numeric(1)
-  )
-  counts <- tabulate(group, nbins = length(unique_input))
-
-  if (length(unique_input) < 2L) {
-    return(empty_score())
-  }
-
-  dx <- diff(unique_input)
-  dy <- diff(output_at_unique_input)
-  weights <- counts[-length(counts)]
-
-  # Drop zero or invalid secants; record how many were dropped.
-  valid <- is.finite(dx) & dx > 0 & is.finite(dy) & dy != 0
-  if (!any(valid)) {
-    return(empty_score(used = 0L, dropped = sum(!valid)))
-  }
-
-  score <- sum(
-    weights[valid] * log(abs(dy[valid] / dx[valid]))
-  ) / sum(weights[valid])
-
-  attr(score, "intervals_used") <- sum(valid)
-  attr(score, "intervals_dropped") <- sum(!valid)
-  score
-}
-
-
-# Compare the two empirical IGCI slope scores.
-causal_igci_slope <- function(x, y, tol = 1e-8) {
-  x <- suppressWarnings(as.numeric(as.character(x)))
-  y <- suppressWarnings(as.numeric(as.character(y)))
-
-  ok <- is.finite(x) & is.finite(y)
-  x <- x[ok]
-  y <- y[ok]
-
-  score_xy <- igci_slope_score(x, y)
-  score_yx <- igci_slope_score(y, x)
-
-  direction <- if (!is.finite(score_xy) || !is.finite(score_yx)) {
-    "ambiguous"
-  } else if (score_xy < score_yx - tol) {
-    "X -> Y"
-  } else if (score_yx < score_xy - tol) {
-    "Y -> X"
-  } else {
-    "ambiguous"
-  }
-
-  rho <- if (length(x) > 1L &&
-             length(unique(x)) > 1L &&
-             length(unique(y)) > 1L) {
-    suppressWarnings(cor(x, y, method = "spearman"))
-  } else {
-    NA_real_
-  }
-
-  list(
-    n = length(x),
-    spearman_rho = rho,
-    score_x_to_y = as.numeric(score_xy),
-    score_y_to_x = as.numeric(score_yx),
-    intervals_used_x_to_y =
-      attr(score_xy, "intervals_used"),
-    intervals_dropped_x_to_y =
-      attr(score_xy, "intervals_dropped"),
-    intervals_used_y_to_x =
-      attr(score_yx, "intervals_used"),
-    intervals_dropped_y_to_x =
-      attr(score_yx, "intervals_dropped"),
-    direction = direction
-  )
-}
-
-
-# Run on every pairNNNN.txt file in a folder.
-# Downloads pairmeta.txt if it is not already present.
 run_tuebingen_pairs <- function(folder = "pairs",
                                 meta_file = file.path(folder, "pairmeta.txt"),
                                 tol = 1e-8) {
-  files <- list.files(
-    folder,
-    pattern = "^pair[0-9]+\\.txt$",
-    full.names = TRUE
-  )
-  if (!length(files)) {
-    stop("No pairNNNN.txt files found in folder.")
-  }
-
-  if (!file.exists(meta_file)) {
-    download.file(
-      "https://webdav.tuebingen.mpg.de/cause-effect/pairmeta.txt",
-      destfile = meta_file,
-      mode = "wb",
-      quiet = TRUE
-    )
-  }
-
-  # Metadata columns: pair ID, cause start/end, effect start/end, weight.
   meta <- read.table(
     meta_file,
     header = FALSE,
@@ -835,199 +759,96 @@ run_tuebingen_pairs <- function(folder = "pairs",
     )
   )
 
-  skipped_row <- function(path, status,
-                          truth = NA_character_,
-                          cause_columns = NA_character_,
-                          effect_columns = NA_character_,
-                          weight = NA_real_,
-                          n = NA_integer_) {
+  # Keep pairs with one cause and one effect in columns 1 and 2.
+  eligible_meta <- meta[
+    meta$cause_first == meta$cause_last &
+      meta$effect_first == meta$effect_last &
+      ((meta$cause_first == 1 & meta$effect_first == 2) |
+         (meta$cause_first == 2 & meta$effect_first == 1)),
+  ]
+
+  files <- list.files(
+    folder,
+    pattern = "^pair[0-9]+\\.txt$",
+    full.names = TRUE
+  )
+
+  ids <- as.integer(sub(
+    "^pair([0-9]+)\\.txt$",
+    "\\1",
+    basename(files)
+  ))
+
+  keep <- ids %in% eligible_meta$pair_id
+  files <- files[keep]
+  ids <- ids[keep]
+
+  rows <- lapply(seq_along(files), function(i) {
+    path <- files[i]
+    m <- eligible_meta[eligible_meta$pair_id == ids[i], ]
+    dat <- read.table(path, header = FALSE)
+
+    # Ignore files whose data columns don't match the metadata.
+    if (ncol(dat) != 2L) return(NULL)
+
+    truth <- if (m$cause_first == 1) "X -> Y" else "Y -> X"
+
+    fit <- causal_igci_slope(dat[[1]], dat[[2]], tol = tol)
+
     data.frame(
       pair = basename(path),
-      n = n,
+      n = fit$n,
       truth_direction = truth,
-      predicted_direction = NA_character_,
-      correct = NA,
-      cause_columns = cause_columns,
-      effect_columns = effect_columns,
-      weight = weight,
-      spearman_rho = NA_real_,
-      score_x_to_y = NA_real_,
-      score_y_to_x = NA_real_,
-      intervals_used_x_to_y = NA_integer_,
-      intervals_dropped_x_to_y = NA_integer_,
-      intervals_used_y_to_x = NA_integer_,
-      intervals_dropped_y_to_x = NA_integer_,
-      status = status,
-      stringsAsFactors = FALSE
-    )
-  }
-
-  rows <- lapply(files, function(path) {
-    tryCatch({
-      id <- as.integer(sub(
-        "^pair([0-9]+)\\.txt$",
-        "\\1",
-        basename(path)
-      ))
-
-      m <- meta[meta$pair_id == id, , drop = FALSE]
-      if (nrow(m) != 1L) {
-        stop("No unique pairmeta row for this pair.")
-      }
-
-      cause_cols <- seq.int(m$cause_first, m$cause_last)
-      effect_cols <- seq.int(m$effect_first, m$effect_last)
-      cause_label <- paste(cause_cols, collapse = ",")
-      effect_label <- paste(effect_cols, collapse = ",")
-
-      if (length(cause_cols) == 1L &&
-          length(effect_cols) == 1L &&
-          cause_cols == 1L && effect_cols == 2L) {
-        truth <- "X -> Y"
-      } else if (length(cause_cols) == 1L &&
-                 length(effect_cols) == 1L &&
-                 cause_cols == 2L && effect_cols == 1L) {
-        truth <- "Y -> X"
-      } else if (length(cause_cols) == 1L &&
-                 length(effect_cols) == 1L) {
-        truth <- paste0(
-          "column ", cause_label, " -> column ", effect_label
-        )
-      } else {
-        truth <- paste0(
-          "columns ", cause_label, " -> columns ", effect_label
-        )
-      }
-
-      dat <- read.table(path, header = FALSE)
-
-      # This algorithm is bivariate. Retain the metadata truth but skip
-      # pairs whose cause or effect has multiple columns.
-      if (ncol(dat) != 2L ||
-          length(cause_cols) != 1L ||
-          length(effect_cols) != 1L ||
-          !setequal(c(cause_cols, effect_cols), 1:2)) {
-        return(skipped_row(
-          path,
-          "skipped: not a bivariate pair",
-          truth = truth,
-          cause_columns = cause_label,
-          effect_columns = effect_label,
-          weight = m$weight,
-          n = nrow(dat)
-        ))
-      }
-
-      fit <- causal_igci_slope(
-        dat[[1L]],
-        dat[[2L]],
-        tol = tol
-      )
-
-      correct <- if (fit$direction == "ambiguous") {
+      predicted_direction = fit$direction,
+      correct = if (fit$direction == "ambiguous") {
         NA
       } else {
         fit$direction == truth
-      }
-
-      data.frame(
-        pair = basename(path),
-        n = fit$n,
-        truth_direction = truth,
-        predicted_direction = fit$direction,
-        correct = correct,
-        cause_columns = cause_label,
-        effect_columns = effect_label,
-        weight = m$weight,
-        spearman_rho = fit$spearman_rho,
-        score_x_to_y = fit$score_x_to_y,
-        score_y_to_x = fit$score_y_to_x,
-        intervals_used_x_to_y = fit$intervals_used_x_to_y,
-        intervals_dropped_x_to_y = fit$intervals_dropped_x_to_y,
-        intervals_used_y_to_x = fit$intervals_used_y_to_x,
-        intervals_dropped_y_to_x = fit$intervals_dropped_y_to_x,
-        status = "ok",
-        stringsAsFactors = FALSE
-      )
-    }, error = function(e) {
-      skipped_row(
-        path,
-        paste("skipped:", conditionMessage(e))
-      )
-    })
+      },
+      weight = m$weight,
+      score_x_to_y = fit$score_x_to_y,
+      score_y_to_x = fit$score_y_to_x,
+      intervals_used_x_to_y = fit$intervals_used_x_to_y,
+      intervals_dropped_x_to_y = fit$intervals_dropped_x_to_y,
+      intervals_used_y_to_x = fit$intervals_used_y_to_x,
+      intervals_dropped_y_to_x = fit$intervals_dropped_y_to_x
+    )
   })
 
-  do.call(rbind, rows)
+  do.call(rbind, Filter(Negate(is.null), rows))
 }
 
 
-# Report accuracy both with ambiguous directions counted wrong
-# and among only decisive predictions.
 evaluate_tuebingen_results <- function(results) {
-  eligible <- results$status == "ok"
-  resolved <- eligible & !is.na(results$correct)
-  positive_weight <- eligible &
-    !is.na(results$weight) &
-    results$weight > 0
-  weighted_resolved <- positive_weight & !is.na(results$correct)
-
-  correct_all <- rep(FALSE, nrow(results))
-  has_correct_value <- !is.na(results$correct)
-  correct_all[has_correct_value] <- results$correct[has_correct_value]
+  resolved <- !is.na(results$correct)
+  correct_all <- !is.na(results$correct) & results$correct
 
   list(
-    number_of_pairs = nrow(results),
-    bivariate_pairs_eligible = sum(eligible),
-    bivariate_pairs_scored = sum(resolved),
-    coverage = if (any(eligible)) {
-      sum(resolved) / sum(eligible)
-    } else {
-      NA_real_
-    },
-    accuracy_all_ambiguous_wrong = if (any(eligible)) {
-      mean(correct_all[eligible])
-    } else {
-      NA_real_
-    },
+    bivariate_pairs = nrow(results),
+    scored_pairs = sum(resolved),
+    coverage = mean(resolved),
+    accuracy_all_ambiguous_wrong = mean(correct_all),
     accuracy_resolved_only = if (any(resolved)) {
       mean(results$correct[resolved])
     } else {
       NA_real_
     },
-    weighted_accuracy_all_ambiguous_wrong =
-      if (any(positive_weight)) {
-        sum(
-          results$weight[positive_weight] *
-            as.numeric(correct_all[positive_weight])
-        ) / sum(results$weight[positive_weight])
-      } else {
-        NA_real_
-      },
-    weighted_accuracy_resolved_only =
-      if (any(weighted_resolved)) {
-        sum(
-          results$weight[weighted_resolved] *
-            as.numeric(results$correct[weighted_resolved])
-        ) / sum(results$weight[weighted_resolved])
-      } else {
-        NA_real_
-      }
+    weighted_accuracy_all_ambiguous_wrong = weighted.mean(
+      as.numeric(correct_all),
+      results$weight
+    ),
+    weighted_accuracy_resolved_only = if (any(resolved)) {
+      weighted.mean(
+        as.numeric(results$correct[resolved]),
+        results$weight[resolved]
+      )
+    } else {
+      NA_real_
+    }
   )
 }
 
 
-# Run a single pair:
-data1 <- read.table("pairs/pair0001.txt", header = FALSE)
-fit1 <- causal_igci_slope(data1[[1]], data1[[2]])
-
-fit1$direction
-fit1$score_x_to_y
-fit1$score_y_to_x
-fit1$intervals_dropped_x_to_y
-fit1$intervals_dropped_y_to_x
-
-
-# Run all pairs, inspect truth versus prediction, and evaluate:
 results <- run_tuebingen_pairs("pairs")
 
 results[, c(
@@ -1037,365 +858,267 @@ results[, c(
   "correct",
   "intervals_dropped_x_to_y",
   "intervals_dropped_y_to_x",
-  "weight",
-  "status"
+  "weight"
 )]
 
 evaluate_tuebingen_results(results)
 
 write.csv(results, "causal_igci_results.csv", row.names = FALSE)
 ```
-```{r}
-# Add diagnostics for one pair. This does not change the IGCI prediction.
-igci_pair_diagnostics <- function(x, y, B = 100L) {
-  x <- suppressWarnings(as.numeric(as.character(x)))
-  y <- suppressWarnings(as.numeric(as.character(y)))
 
-  keep <- is.finite(x) & is.finite(y)
-  x <- x[keep]
-  y <- y[keep]
+```{r LiNGAM}
+# If TetradSearch is already loaded in R, skip this setup block.
+library(reticulate)
 
-  blank <- data.frame(
-    abs_spearman_rho = NA_real_,
-    monotone_fraction = NA_real_,
-    flat_secant_fraction = NA_real_,
-    score_margin = NA_real_,
-    inverse_score_error = NA_real_,
-    drop_fraction_x_to_y = NA_real_,
-    drop_fraction_y_to_x = NA_real_,
-    bootstrap_resolved_rate = NA_real_,
-    bootstrap_agreement = NA_real_,
-    bootstrap_agreement_if_resolved = NA_real_
-  )
+# Assuming this is the root of the py-tetrad checkout.
+tetrad_repo <- path.expand("~/py-tetrad")
 
-  if (length(x) < 3L ||
-      diff(range(x)) == 0 ||
-      diff(range(y)) == 0) {
-    return(blank)
-  }
+# Make the checkout importable to the Python selected by reticulate.
+sys <- reticulate::import("sys", convert = FALSE)
+sys$path$insert(0L, tetrad_repo)
 
-  fit <- causal_igci_slope(x, y)
-  rho <- fit$spearman_rho
+reticulate::py_require(c("networkx", "numpy", "pandas", "JPype1"))
+reticulate::source_python(file.path(
+  tetrad_repo, "pytetrad", "tools", "TetradSearch.py"
+))
 
-  # How often does Y continue in the overall monotone direction
-  # as X increases? Repeated X values are combined by their median Y.
-  ord <- order(x)
-  xs <- x[ord]
-  ys <- y[ord]
 
-  ux <- unique(xs)
-  group <- match(xs, ux)
-
-  y_median <- vapply(
-    seq_along(ux),
-    function(i) median(ys[group == i]),
-    numeric(1)
-  )
-
-  dy <- diff(y_median)
-  nonflat <- dy != 0
-
-  monotone_fraction <- if (
-    length(dy) > 0L &&
-    any(nonflat) &&
-    is.finite(rho) &&
-    rho != 0
-  ) {
-    mean(sign(dy[nonflat]) == sign(rho))
-  } else {
-    NA_real_
-  }
-
-  flat_secant_fraction <- if (length(dy) > 0L) {
-    mean(dy == 0)
-  } else {
-    NA_real_
-  }
-
-  drop_fraction <- function(used, dropped) {
-    total <- used + dropped
-    if (!is.finite(total) || total == 0) {
-      NA_real_
-    } else {
-      dropped / total
-    }
-  }
-
-  drop_xy <- drop_fraction(
-    fit$intervals_used_x_to_y,
-    fit$intervals_dropped_x_to_y
-  )
-
-  drop_yx <- drop_fraction(
-    fit$intervals_used_y_to_x,
-    fit$intervals_dropped_y_to_x
-  )
-
-  # Bootstrap the paired observations to measure sampling stability.
-  # Ambiguous bootstrap results count as disagreement.
-  bootstrap_resolved_rate <- NA_real_
-  bootstrap_agreement <- NA_real_
-  bootstrap_agreement_if_resolved <- NA_real_
-
-  if (B > 0L && fit$direction != "ambiguous") {
-    boot_directions <- vapply(
-      seq_len(B),
-      function(b) {
-        index <- sample.int(length(x), length(x), replace = TRUE)
-        causal_igci_slope(x[index], y[index])$direction
-      },
-      character(1)
+run_tuebingen_methods <- function(
+  folder = "pairs",
+  meta_file = file.path(folder, "pairmeta.txt"),
+  tol = 1e-8,
+  threshold_b = 0.1,
+  ica_a = 1.1,
+  ica_max_iter = 5000,
+  ica_tolerance = 1e-8
+) {
+  meta <- read.table(
+    meta_file,
+    header = FALSE,
+    col.names = c(
+      "pair_id", "cause_first", "cause_last",
+      "effect_first", "effect_last", "weight"
     )
+  )
 
-    bootstrap_resolved_rate <- mean(
-      boot_directions != "ambiguous"
-    )
+  # Retain bivariate pairs whose variables are columns 1 and 2.
+  eligible_meta <- meta[
+    meta$cause_first == meta$cause_last &
+      meta$effect_first == meta$effect_last &
+      ((meta$cause_first == 1 & meta$effect_first == 2) |
+         (meta$cause_first == 2 & meta$effect_first == 1)),
+  ]
 
-    bootstrap_agreement <- mean(
-      boot_directions == fit$direction
-    )
+  files <- list.files(
+    folder,
+    pattern = "^pair[0-9]+\\.txt$",
+    full.names = TRUE
+  )
 
-    resolved_boot <- boot_directions != "ambiguous"
-    if (any(resolved_boot)) {
-      bootstrap_agreement_if_resolved <- mean(
-        boot_directions[resolved_boot] == fit$direction
+  ids <- as.integer(sub(
+    "^pair([0-9]+)\\.txt$",
+    "\\1",
+    basename(files)
+  ))
+
+  keep <- ids %in% eligible_meta$pair_id
+  files <- files[keep]
+  ids <- ids[keep]
+
+  rows <- lapply(seq_along(files), function(i) {
+    path <- files[i]
+    m <- eligible_meta[eligible_meta$pair_id == ids[i], , drop = FALSE]
+    dat <- read.table(path, header = FALSE)
+
+    if (ncol(dat) != 2L) return(NULL)
+
+    truth <- if (m$cause_first == 1) "X -> Y" else "Y -> X"
+
+    # Run both IGCI decision rules.
+    igci_rows <- lapply(c("negative", "smaller"), function(rule) {
+      fit <- causal_igci_slope(
+        dat[[1]],
+        dat[[2]],
+        tol = tol,
+        rule = rule
       )
-    }
-  }
 
-  data.frame(
-    abs_spearman_rho = abs(rho),
-    monotone_fraction = monotone_fraction,
-    flat_secant_fraction = flat_secant_fraction,
-    score_margin = abs(fit$score_x_to_y - fit$score_y_to_x),
-    inverse_score_error = abs(fit$score_x_to_y + fit$score_y_to_x),
-    drop_fraction_x_to_y = drop_xy,
-    drop_fraction_y_to_x = drop_yx,
-    bootstrap_resolved_rate = bootstrap_resolved_rate,
-    bootstrap_agreement = bootstrap_agreement,
-    bootstrap_agreement_if_resolved =
-      bootstrap_agreement_if_resolved
-  )
+      data.frame(
+        pair = basename(path),
+        method = paste0("IGCI_", rule),
+        n = fit$n,
+        truth_direction = truth,
+        predicted_direction = fit$direction,
+        correct = if (fit$direction == "ambiguous") {
+          NA
+        } else {
+          fit$direction == truth
+        },
+        weight = m$weight,
+        score_x_to_y = fit$score_x_to_y,
+        score_y_to_x = fit$score_y_to_x,
+        intervals_dropped_x_to_y =
+          fit$intervals_dropped_x_to_y,
+        intervals_dropped_y_to_x =
+          fit$intervals_dropped_y_to_x,
+        bhat_x_to_y = NA_real_,
+        bhat_y_to_x = NA_real_,
+        lingam_graph = NA_character_,
+        status = "ok",
+        stringsAsFactors = FALSE
+      )
+    })
+
+    # Run Tetrad ICA-LiNGAM on standardized columns.
+    lingam_fit <- tryCatch({
+      z <- scale(as.matrix(dat[, 1:2]))
+      colnames(z) <- c("X", "Y")
+      lingam_data <- as.data.frame(z)
+
+      ts <- TetradSearch(lingam_data)
+      ts$run_lingam(
+        ica_a = ica_a,
+        ica_max_iter = ica_max_iter,
+        ica_tolerance = ica_tolerance,
+        threshold_b = threshold_b
+      )
+
+      bhat <- reticulate::py_to_r(ts$get_bhat())
+      bhat <- as.matrix(bhat)
+
+      if (!all(dim(bhat) == c(2L, 2L))) {
+        stop("LiNGAM returned a coefficient matrix that is not 2 by 2.")
+      }
+
+      if (!all(c("X", "Y") %in% rownames(bhat)) ||
+          !all(c("X", "Y") %in% colnames(bhat))) {
+        dimnames(bhat) <- list(c("X", "Y"), c("X", "Y"))
+      }
+
+      # Tetrad defines B[i,j] as the coefficient for j -> i.
+      b_xy <- bhat["Y", "X"]
+      b_yx <- bhat["X", "Y"]
+
+      edge_xy <- is.finite(b_xy) && b_xy != 0
+      edge_yx <- is.finite(b_yx) && b_yx != 0
+
+      direction <- if (edge_xy && !edge_yx) {
+        "X -> Y"
+      } else if (edge_yx && !edge_xy) {
+        "Y -> X"
+      } else {
+        "ambiguous"
+      }
+
+      list(
+        direction = direction,
+        b_xy = b_xy,
+        b_yx = b_yx,
+        graph = as.character(ts$get_string()),
+        status = "ok"
+      )
+    }, error = function(e) {
+      list(
+        direction = "ambiguous",
+        b_xy = NA_real_,
+        b_yx = NA_real_,
+        graph = NA_character_,
+        status = paste("LiNGAM error:", conditionMessage(e))
+      )
+    })
+
+    lingam_row <- data.frame(
+      pair = basename(path),
+      method = "Tetrad_LiNGAM",
+      n = nrow(dat),
+      truth_direction = truth,
+      predicted_direction = lingam_fit$direction,
+      correct = if (lingam_fit$direction == "ambiguous") {
+        NA
+      } else {
+        lingam_fit$direction == truth
+      },
+      weight = m$weight,
+      score_x_to_y = NA_real_,
+      score_y_to_x = NA_real_,
+      intervals_dropped_x_to_y = NA_integer_,
+      intervals_dropped_y_to_x = NA_integer_,
+      bhat_x_to_y = lingam_fit$b_xy,
+      bhat_y_to_x = lingam_fit$b_yx,
+      lingam_graph = lingam_fit$graph,
+      status = lingam_fit$status,
+      stringsAsFactors = FALSE
+    )
+
+    do.call(rbind, c(igci_rows, list(lingam_row)))
+  })
+
+  do.call(rbind, Filter(Negate(is.null), rows))
 }
 
 
-# Add those diagnostics to the results from run_tuebingen_pairs().
-add_igci_trust_diagnostics <- function(
-    results,
-    folder = "pairs",
-    B = 100L,
-    seed = 123
-) {
-  if (!is.null(seed)) {
-    set.seed(seed)
-  }
+evaluate_tuebingen_methods <- function(results) {
+  by_method <- split(results, results$method)
 
-  diagnostic_names <- c(
-    "abs_spearman_rho",
-    "monotone_fraction",
-    "flat_secant_fraction",
-    "score_margin",
-    "inverse_score_error",
-    "drop_fraction_x_to_y",
-    "drop_fraction_y_to_x",
-    "bootstrap_resolved_rate",
-    "bootstrap_agreement",
-    "bootstrap_agreement_if_resolved"
-  )
+  summaries <- lapply(names(by_method), function(method) {
+    d <- by_method[[method]]
+    resolved <- !is.na(d$correct)
+    correct_all <- !is.na(d$correct) & d$correct
+    valid_weight <- !is.na(d$weight) & d$weight > 0
+    weighted_resolved <- valid_weight & resolved
 
-  empty_diagnostics <- function() {
-    as.data.frame(
-      as.list(setNames(rep(NA_real_, length(diagnostic_names)),
-                       diagnostic_names))
-    )
-  }
-
-  extra <- lapply(seq_len(nrow(results)), function(i) {
-    if (results$status[i] != "ok") {
-      return(empty_diagnostics())
-    }
-
-    path <- file.path(folder, results$pair[i])
-    if (!file.exists(path)) {
-      return(empty_diagnostics())
-    }
-
-    pair_data <- tryCatch(
-      read.table(path, header = FALSE),
-      error = function(e) NULL
-    )
-
-    if (is.null(pair_data) || ncol(pair_data) < 2L) {
-      return(empty_diagnostics())
-    }
-
-    tryCatch(
-      igci_pair_diagnostics(
-        pair_data[[1L]],
-        pair_data[[2L]],
-        B = B
-      ),
-      error = function(e) empty_diagnostics()
+    data.frame(
+      method = method,
+      bivariate_pairs = nrow(d),
+      scored_pairs = sum(resolved),
+      coverage = mean(resolved),
+      accuracy_all_ambiguous_wrong = mean(correct_all),
+      accuracy_resolved_only = if (any(resolved)) {
+        mean(d$correct[resolved])
+      } else {
+        NA_real_
+      },
+      weighted_accuracy_all_ambiguous_wrong = if (any(valid_weight)) {
+        weighted.mean(
+          as.numeric(correct_all[valid_weight]),
+          d$weight[valid_weight]
+        )
+      } else {
+        NA_real_
+      },
+      weighted_accuracy_resolved_only = if (any(weighted_resolved)) {
+        weighted.mean(
+          as.numeric(d$correct[weighted_resolved]),
+          d$weight[weighted_resolved]
+        )
+      } else {
+        NA_real_
+      }
     )
   })
 
-  cbind(results, do.call(rbind, extra))
+  do.call(rbind, summaries)
 }
 
 
-# Accuracy and coverage within quantile bins of a diagnostic.
-summarize_trust_bins <- function(results, metric, bins = 3L) {
-  if (!metric %in% names(results)) {
-    stop("Unknown diagnostic: ", metric)
-  }
+results <- run_tuebingen_methods("pairs")
 
-  eligible <- results$status == "ok" &
-    !is.na(results$truth_direction) &
-    is.finite(results[[metric]])
-
-  row_index <- which(eligible)
-  values <- results[[metric]][eligible]
-
-  if (length(values) < bins) {
-    stop("Too few eligible pairs to form diagnostic bins.")
-  }
-
-  breaks <- unique(as.numeric(quantile(
-    values,
-    probs = seq(0, 1, length.out = bins + 1L),
-    na.rm = TRUE
-  )))
-
-  if (length(breaks) < 2L) {
-    stop("Diagnostic has too little variation to form bins.")
-  }
-
-  group <- cut(
-    values,
-    breaks = breaks,
-    include.lowest = TRUE,
-    labels = FALSE
-  )
-
-  groups <- sort(unique(group[!is.na(group)]))
-
-  do.call(rbind, lapply(groups, function(g) {
-    index <- row_index[group == g]
-    decisive <- index & FALSE
-    decisive <- !is.na(results$correct[index])
-
-    correct01 <- ifelse(
-      is.na(results$correct[index]),
-      0,
-      as.numeric(results$correct[index])
-    )
-
-    weight <- results$weight[index]
-    positive_weight <- is.finite(weight) & weight > 0
-    weighted_decisive <- positive_weight & decisive
-
-    weighted_all <- if (any(positive_weight)) {
-      sum(weight[positive_weight] * correct01[positive_weight]) /
-        sum(weight[positive_weight])
-    } else {
-      NA_real_
-    }
-
-    weighted_resolved <- if (any(weighted_decisive)) {
-      sum(
-        weight[weighted_decisive] *
-          as.numeric(results$correct[index][weighted_decisive])
-      ) / sum(weight[weighted_decisive])
-    } else {
-      NA_real_
-    }
-
-    data.frame(
-      metric = metric,
-      bin = g,
-      range = paste0(
-        round(breaks[g], 3), " to ", round(breaks[g + 1L], 3)
-      ),
-      n_pairs = length(index),
-      coverage = mean(decisive),
-      accuracy_when_decisive =
-        if (any(decisive)) {
-          mean(results$correct[index][decisive])
-        } else {
-          NA_real_
-        },
-      accuracy_ambiguous_counted_wrong = mean(correct01),
-      weighted_accuracy_when_decisive = weighted_resolved,
-      weighted_accuracy_ambiguous_counted_wrong = weighted_all
-    )
-  }))
-}
-
-
-# Run the original adjacent-slope method, then add reliability diagnostics.
-results <- run_tuebingen_pairs("pairs")
-results <- add_igci_trust_diagnostics(
-  results,
-  folder = "pairs",
-  B = 100,
-  seed = 123
-)
-
-# Compare diagnostic values for correct and incorrect decisive predictions.
-features <- c(
-  "score_margin",
-  "inverse_score_error",
-  "abs_spearman_rho",
-  "monotone_fraction",
-  "flat_secant_fraction",
-  "drop_fraction_x_to_y",
-  "drop_fraction_y_to_x",
-  "bootstrap_agreement"
-)
-
-decisive <- results$status == "ok" & !is.na(results$correct)
-
-true_vs_false <- aggregate(
-  results[decisive, features, drop = FALSE],
-  by = list(correct = results$correct[decisive]),
-  FUN = function(z) median(z, na.rm = TRUE)
-)
-
-true_vs_false
-
-
-# See whether accuracy changes across diagnostic ranges.
-trust_tables <- setNames(
-  lapply(
-    features,
-    function(metric) summarize_trust_bins(results, metric, bins = 3)
-  ),
-  features
-)
-
-trust_tables
-
-
-# Inspect the predictions and their diagnostics.
 results[, c(
   "pair",
+  "method",
   "truth_direction",
   "predicted_direction",
   "correct",
+  "weight",
   "score_x_to_y",
   "score_y_to_x",
-  "score_margin",
-  "inverse_score_error",
-  "abs_spearman_rho",
-  "monotone_fraction",
-  "drop_fraction_x_to_y",
-  "drop_fraction_y_to_x",
-  "bootstrap_agreement",
-  "weight",
+  "bhat_x_to_y",
+  "bhat_y_to_x",
   "status"
 )]
 
-# Optional: save the augmented result table.
-# write.csv(results, "causal_igci_trust_diagnostics.csv", row.names = FALSE)
+evaluate_tuebingen_methods(results)
+
+write.csv(results, "tuebingen_igci_lingam_results.csv", row.names = FALSE)
 ```
 
